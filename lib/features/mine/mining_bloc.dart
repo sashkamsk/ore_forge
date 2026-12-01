@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../data/db/save_repository.dart';
 import '../../domain/models/game_content.dart';
 import '../../domain/models/player_progress.dart';
 import '../../domain/services/mining_engine.dart';
@@ -66,17 +67,19 @@ class MiningState extends Equatable {
 class MiningBloc extends Bloc<MiningEvent, MiningState> {
   MiningBloc({
     required this.content,
-    required DateTime Function() clock,
+    required this.clock,
+    this.repository,
+    PlayerProgress? initialProgress,
     int rngSeed = 20261201,
-  })  : _clock = clock,
-        _engine = MiningEngine(content: content, random: Random(rngSeed)),
+  })  : _engine = MiningEngine(content: content, random: Random(rngSeed)),
         super(
           MiningState(
-            progress: PlayerProgress.initial(
-              now: clock(),
-              rngSeed: rngSeed,
-              staminaMax: content.config.staminaMax,
-            ),
+            progress: initialProgress ??
+                PlayerProgress.initial(
+                  now: clock(),
+                  rngSeed: rngSeed,
+                  staminaMax: content.config.staminaMax,
+                ),
             caveId: content.caves.first.id,
             log: const [],
           ),
@@ -86,7 +89,8 @@ class MiningBloc extends Bloc<MiningEvent, MiningState> {
   }
 
   final GameContent content;
-  final DateTime Function() _clock;
+  final DateTime Function() clock;
+  final SaveRepository? repository;
   final MiningEngine _engine;
 
   GameConfig get _config => content.config;
@@ -100,10 +104,13 @@ class MiningBloc extends Bloc<MiningEvent, MiningState> {
     emit(state.copyWith(caveId: event.caveId));
   }
 
-  void _onMinePressed(MinePressed event, Emitter<MiningState> emit) {
+  Future<void> _onMinePressed(
+    MinePressed event,
+    Emitter<MiningState> emit,
+  ) async {
     final cave = content.caves.firstWhere((c) => c.id == state.caveId);
     final progress = state.progress.regenerateStamina(
-      _clock(),
+      clock(),
       max: _config.staminaMax,
       regenSeconds: _config.staminaRegenSeconds,
     );
@@ -126,5 +133,7 @@ class MiningBloc extends Bloc<MiningEvent, MiningState> {
       progress: next,
       log: [entry, ...state.log].take(20).toList(),
     ));
+
+    await repository?.save(next);
   }
 }
