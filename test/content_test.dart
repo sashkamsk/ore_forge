@@ -9,6 +9,7 @@ void main() {
 
     expect(content.ores.length, 6);
     expect(content.caves.length, 4);
+    expect(content.recipes.length, 7);
     expect(content.config.staminaMax, 100);
     expect(content.ores.map((o) => o.tier).toList(), [1, 2, 3, 4, 5, 6]);
 
@@ -21,6 +22,10 @@ void main() {
           reason: '${cave.id} ссылается на несуществующую руду ${drop.oreId}',
         );
       }
+    }
+
+    for (final recipe in content.recipes) {
+      expect(recipe.oreQty, greaterThan(0));
     }
   });
 }

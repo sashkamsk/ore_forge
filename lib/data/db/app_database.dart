@@ -33,12 +33,39 @@ class OreStackTable extends Table {
   Set<Column> get primaryKey => {oreId};
 }
 
-@DriftDatabase(tables: [PlayerTable, OreStackTable])
+@DataClassName('ItemRow')
+class ItemsTable extends Table {
+  TextColumn get id => text()();
+  TextColumn get recipeId => text()();
+  TextColumn get primaryOreId => text()();
+  TextColumn get impurityOreId => text().nullable()();
+  RealColumn get impurityShare => real()();
+  IntColumn get qualityRoll => integer()();
+  IntColumn get colorArgb => integer()();
+  IntColumn get forgingSkill => integer()();
+  IntColumn get createdAtMillis => integer()();
+  TextColumn get equippedSlot => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DriftDatabase(tables: [PlayerTable, OreStackTable, ItemsTable])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+        onCreate: (m) => m.createAll(),
+        onUpgrade: (m, from, to) async {
+          if (from < 2) {
+            await m.createTable(itemsTable);
+          }
+        },
+      );
 }
 
 Future<AppDatabase> openDatabase() async {

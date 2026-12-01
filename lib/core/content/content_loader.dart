@@ -6,14 +6,19 @@ import 'package:ore_forge/domain/models/game_content.dart';
 class ContentLoader {
   const ContentLoader._();
 
+  static const _validSlots = {'weapon', 'head', 'torso', 'arms', 'legs'};
+
   static Future<GameContent> load() async {
     final ores = await _readList('assets/content/ores.json', Ore.fromJson);
     final caves = await _readList('assets/content/caves.json', Cave.fromJson);
+    final recipes =
+        await _readList('assets/content/recipes.json', Recipe.fromJson);
     final configRaw = await rootBundle.loadString('assets/content/config.json');
 
     final content = GameContent(
       ores: ores,
       caves: caves,
+      recipes: recipes,
       config: GameConfig.fromJson(jsonDecode(configRaw) as Map<String, dynamic>),
     );
 
@@ -43,6 +48,16 @@ class ContentLoader {
             'Пещера ${cave.id}: неизвестная руда "${drop.oreId}"',
           );
         }
+      }
+    }
+    for (final recipe in content.recipes) {
+      if (!_validSlots.contains(recipe.slot)) {
+        throw FormatException(
+          'Рецепт ${recipe.id}: недопустимый слот "${recipe.slot}"',
+        );
+      }
+      if (recipe.oreQty <= 0) {
+        throw FormatException('Рецепт ${recipe.id}: oreQty должен быть > 0');
       }
     }
   }

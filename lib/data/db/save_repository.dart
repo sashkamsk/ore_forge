@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import '../../domain/models/forged_item.dart';
 import '../../domain/models/player_progress.dart';
 import 'app_database.dart';
 
@@ -12,7 +13,8 @@ class SaveRepository {
     final row = await _db.select(_db.playerTable).getSingleOrNull();
     if (row == null) return null;
 
-    final stacks = await _db.select(_db.oreStackTable).get();
+    final oreRows = await _db.select(_db.oreStackTable).get();
+    final oreCounts = {for (final r in oreRows) r.oreId: r.qty};
 
     return PlayerProgress(
       level: row.level,
@@ -25,7 +27,7 @@ class SaveRepository {
       pityCounter: row.pityCounter,
       rngSeed: row.rngSeed,
       rngCounter: row.rngCounter,
-      oreCounts: {for (final s in stacks) s.oreId: s.qty},
+      oreCounts: oreCounts,
     );
   }
 
@@ -56,5 +58,40 @@ class SaveRepository {
             );
       }
     });
+  }
+
+  Future<List<ForgedItem>> loadItems() async {
+    final rows = await _db.select(_db.itemsTable).get();
+    return rows
+        .map((r) => ForgedItem(
+              id: r.id,
+              recipeId: r.recipeId,
+              primaryOreId: r.primaryOreId,
+              impurityOreId: r.impurityOreId,
+              impurityShare: r.impurityShare,
+              qualityRoll: r.qualityRoll,
+              colorArgb: r.colorArgb,
+              forgingSkill: r.forgingSkill,
+              createdAt: DateTime.fromMillisecondsSinceEpoch(r.createdAtMillis),
+              equippedSlot: r.equippedSlot,
+            ))
+        .toList();
+  }
+
+  Future<void> insertItem(ForgedItem item) async {
+    await _db.into(_db.itemsTable).insertOnConflictUpdate(
+          ItemsTableCompanion.insert(
+            id: item.id,
+            recipeId: item.recipeId,
+            primaryOreId: item.primaryOreId,
+            impurityOreId: Value(item.impurityOreId),
+            impurityShare: item.impurityShare,
+            qualityRoll: item.qualityRoll,
+            colorArgb: item.colorArgb,
+            forgingSkill: item.forgingSkill,
+            createdAtMillis: item.createdAt.millisecondsSinceEpoch,
+            equippedSlot: Value(item.equippedSlot),
+          ),
+        );
   }
 }

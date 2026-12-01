@@ -826,11 +826,659 @@ class OreStackTableCompanion extends UpdateCompanion<OreStackRow> {
   }
 }
 
+class $ItemsTableTable extends ItemsTable
+    with TableInfo<$ItemsTableTable, ItemRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ItemsTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recipeIdMeta = const VerificationMeta(
+    'recipeId',
+  );
+  @override
+  late final GeneratedColumn<String> recipeId = GeneratedColumn<String>(
+    'recipe_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _primaryOreIdMeta = const VerificationMeta(
+    'primaryOreId',
+  );
+  @override
+  late final GeneratedColumn<String> primaryOreId = GeneratedColumn<String>(
+    'primary_ore_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _impurityOreIdMeta = const VerificationMeta(
+    'impurityOreId',
+  );
+  @override
+  late final GeneratedColumn<String> impurityOreId = GeneratedColumn<String>(
+    'impurity_ore_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _impurityShareMeta = const VerificationMeta(
+    'impurityShare',
+  );
+  @override
+  late final GeneratedColumn<double> impurityShare = GeneratedColumn<double>(
+    'impurity_share',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _qualityRollMeta = const VerificationMeta(
+    'qualityRoll',
+  );
+  @override
+  late final GeneratedColumn<int> qualityRoll = GeneratedColumn<int>(
+    'quality_roll',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _colorArgbMeta = const VerificationMeta(
+    'colorArgb',
+  );
+  @override
+  late final GeneratedColumn<int> colorArgb = GeneratedColumn<int>(
+    'color_argb',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _forgingSkillMeta = const VerificationMeta(
+    'forgingSkill',
+  );
+  @override
+  late final GeneratedColumn<int> forgingSkill = GeneratedColumn<int>(
+    'forging_skill',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMillisMeta = const VerificationMeta(
+    'createdAtMillis',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtMillis = GeneratedColumn<int>(
+    'created_at_millis',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _equippedSlotMeta = const VerificationMeta(
+    'equippedSlot',
+  );
+  @override
+  late final GeneratedColumn<String> equippedSlot = GeneratedColumn<String>(
+    'equipped_slot',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    recipeId,
+    primaryOreId,
+    impurityOreId,
+    impurityShare,
+    qualityRoll,
+    colorArgb,
+    forgingSkill,
+    createdAtMillis,
+    equippedSlot,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'items_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ItemRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('recipe_id')) {
+      context.handle(
+        _recipeIdMeta,
+        recipeId.isAcceptableOrUnknown(data['recipe_id']!, _recipeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_recipeIdMeta);
+    }
+    if (data.containsKey('primary_ore_id')) {
+      context.handle(
+        _primaryOreIdMeta,
+        primaryOreId.isAcceptableOrUnknown(
+          data['primary_ore_id']!,
+          _primaryOreIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_primaryOreIdMeta);
+    }
+    if (data.containsKey('impurity_ore_id')) {
+      context.handle(
+        _impurityOreIdMeta,
+        impurityOreId.isAcceptableOrUnknown(
+          data['impurity_ore_id']!,
+          _impurityOreIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('impurity_share')) {
+      context.handle(
+        _impurityShareMeta,
+        impurityShare.isAcceptableOrUnknown(
+          data['impurity_share']!,
+          _impurityShareMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_impurityShareMeta);
+    }
+    if (data.containsKey('quality_roll')) {
+      context.handle(
+        _qualityRollMeta,
+        qualityRoll.isAcceptableOrUnknown(
+          data['quality_roll']!,
+          _qualityRollMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_qualityRollMeta);
+    }
+    if (data.containsKey('color_argb')) {
+      context.handle(
+        _colorArgbMeta,
+        colorArgb.isAcceptableOrUnknown(data['color_argb']!, _colorArgbMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_colorArgbMeta);
+    }
+    if (data.containsKey('forging_skill')) {
+      context.handle(
+        _forgingSkillMeta,
+        forgingSkill.isAcceptableOrUnknown(
+          data['forging_skill']!,
+          _forgingSkillMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_forgingSkillMeta);
+    }
+    if (data.containsKey('created_at_millis')) {
+      context.handle(
+        _createdAtMillisMeta,
+        createdAtMillis.isAcceptableOrUnknown(
+          data['created_at_millis']!,
+          _createdAtMillisMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMillisMeta);
+    }
+    if (data.containsKey('equipped_slot')) {
+      context.handle(
+        _equippedSlotMeta,
+        equippedSlot.isAcceptableOrUnknown(
+          data['equipped_slot']!,
+          _equippedSlotMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ItemRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ItemRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      recipeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}recipe_id'],
+      )!,
+      primaryOreId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}primary_ore_id'],
+      )!,
+      impurityOreId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}impurity_ore_id'],
+      ),
+      impurityShare: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}impurity_share'],
+      )!,
+      qualityRoll: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quality_roll'],
+      )!,
+      colorArgb: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}color_argb'],
+      )!,
+      forgingSkill: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}forging_skill'],
+      )!,
+      createdAtMillis: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_millis'],
+      )!,
+      equippedSlot: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}equipped_slot'],
+      ),
+    );
+  }
+
+  @override
+  $ItemsTableTable createAlias(String alias) {
+    return $ItemsTableTable(attachedDatabase, alias);
+  }
+}
+
+class ItemRow extends DataClass implements Insertable<ItemRow> {
+  final String id;
+  final String recipeId;
+  final String primaryOreId;
+  final String? impurityOreId;
+  final double impurityShare;
+  final int qualityRoll;
+  final int colorArgb;
+  final int forgingSkill;
+  final int createdAtMillis;
+  final String? equippedSlot;
+  const ItemRow({
+    required this.id,
+    required this.recipeId,
+    required this.primaryOreId,
+    this.impurityOreId,
+    required this.impurityShare,
+    required this.qualityRoll,
+    required this.colorArgb,
+    required this.forgingSkill,
+    required this.createdAtMillis,
+    this.equippedSlot,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['recipe_id'] = Variable<String>(recipeId);
+    map['primary_ore_id'] = Variable<String>(primaryOreId);
+    if (!nullToAbsent || impurityOreId != null) {
+      map['impurity_ore_id'] = Variable<String>(impurityOreId);
+    }
+    map['impurity_share'] = Variable<double>(impurityShare);
+    map['quality_roll'] = Variable<int>(qualityRoll);
+    map['color_argb'] = Variable<int>(colorArgb);
+    map['forging_skill'] = Variable<int>(forgingSkill);
+    map['created_at_millis'] = Variable<int>(createdAtMillis);
+    if (!nullToAbsent || equippedSlot != null) {
+      map['equipped_slot'] = Variable<String>(equippedSlot);
+    }
+    return map;
+  }
+
+  ItemsTableCompanion toCompanion(bool nullToAbsent) {
+    return ItemsTableCompanion(
+      id: Value(id),
+      recipeId: Value(recipeId),
+      primaryOreId: Value(primaryOreId),
+      impurityOreId: impurityOreId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(impurityOreId),
+      impurityShare: Value(impurityShare),
+      qualityRoll: Value(qualityRoll),
+      colorArgb: Value(colorArgb),
+      forgingSkill: Value(forgingSkill),
+      createdAtMillis: Value(createdAtMillis),
+      equippedSlot: equippedSlot == null && nullToAbsent
+          ? const Value.absent()
+          : Value(equippedSlot),
+    );
+  }
+
+  factory ItemRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ItemRow(
+      id: serializer.fromJson<String>(json['id']),
+      recipeId: serializer.fromJson<String>(json['recipeId']),
+      primaryOreId: serializer.fromJson<String>(json['primaryOreId']),
+      impurityOreId: serializer.fromJson<String?>(json['impurityOreId']),
+      impurityShare: serializer.fromJson<double>(json['impurityShare']),
+      qualityRoll: serializer.fromJson<int>(json['qualityRoll']),
+      colorArgb: serializer.fromJson<int>(json['colorArgb']),
+      forgingSkill: serializer.fromJson<int>(json['forgingSkill']),
+      createdAtMillis: serializer.fromJson<int>(json['createdAtMillis']),
+      equippedSlot: serializer.fromJson<String?>(json['equippedSlot']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'recipeId': serializer.toJson<String>(recipeId),
+      'primaryOreId': serializer.toJson<String>(primaryOreId),
+      'impurityOreId': serializer.toJson<String?>(impurityOreId),
+      'impurityShare': serializer.toJson<double>(impurityShare),
+      'qualityRoll': serializer.toJson<int>(qualityRoll),
+      'colorArgb': serializer.toJson<int>(colorArgb),
+      'forgingSkill': serializer.toJson<int>(forgingSkill),
+      'createdAtMillis': serializer.toJson<int>(createdAtMillis),
+      'equippedSlot': serializer.toJson<String?>(equippedSlot),
+    };
+  }
+
+  ItemRow copyWith({
+    String? id,
+    String? recipeId,
+    String? primaryOreId,
+    Value<String?> impurityOreId = const Value.absent(),
+    double? impurityShare,
+    int? qualityRoll,
+    int? colorArgb,
+    int? forgingSkill,
+    int? createdAtMillis,
+    Value<String?> equippedSlot = const Value.absent(),
+  }) => ItemRow(
+    id: id ?? this.id,
+    recipeId: recipeId ?? this.recipeId,
+    primaryOreId: primaryOreId ?? this.primaryOreId,
+    impurityOreId: impurityOreId.present
+        ? impurityOreId.value
+        : this.impurityOreId,
+    impurityShare: impurityShare ?? this.impurityShare,
+    qualityRoll: qualityRoll ?? this.qualityRoll,
+    colorArgb: colorArgb ?? this.colorArgb,
+    forgingSkill: forgingSkill ?? this.forgingSkill,
+    createdAtMillis: createdAtMillis ?? this.createdAtMillis,
+    equippedSlot: equippedSlot.present ? equippedSlot.value : this.equippedSlot,
+  );
+  ItemRow copyWithCompanion(ItemsTableCompanion data) {
+    return ItemRow(
+      id: data.id.present ? data.id.value : this.id,
+      recipeId: data.recipeId.present ? data.recipeId.value : this.recipeId,
+      primaryOreId: data.primaryOreId.present
+          ? data.primaryOreId.value
+          : this.primaryOreId,
+      impurityOreId: data.impurityOreId.present
+          ? data.impurityOreId.value
+          : this.impurityOreId,
+      impurityShare: data.impurityShare.present
+          ? data.impurityShare.value
+          : this.impurityShare,
+      qualityRoll: data.qualityRoll.present
+          ? data.qualityRoll.value
+          : this.qualityRoll,
+      colorArgb: data.colorArgb.present ? data.colorArgb.value : this.colorArgb,
+      forgingSkill: data.forgingSkill.present
+          ? data.forgingSkill.value
+          : this.forgingSkill,
+      createdAtMillis: data.createdAtMillis.present
+          ? data.createdAtMillis.value
+          : this.createdAtMillis,
+      equippedSlot: data.equippedSlot.present
+          ? data.equippedSlot.value
+          : this.equippedSlot,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ItemRow(')
+          ..write('id: $id, ')
+          ..write('recipeId: $recipeId, ')
+          ..write('primaryOreId: $primaryOreId, ')
+          ..write('impurityOreId: $impurityOreId, ')
+          ..write('impurityShare: $impurityShare, ')
+          ..write('qualityRoll: $qualityRoll, ')
+          ..write('colorArgb: $colorArgb, ')
+          ..write('forgingSkill: $forgingSkill, ')
+          ..write('createdAtMillis: $createdAtMillis, ')
+          ..write('equippedSlot: $equippedSlot')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    recipeId,
+    primaryOreId,
+    impurityOreId,
+    impurityShare,
+    qualityRoll,
+    colorArgb,
+    forgingSkill,
+    createdAtMillis,
+    equippedSlot,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ItemRow &&
+          other.id == this.id &&
+          other.recipeId == this.recipeId &&
+          other.primaryOreId == this.primaryOreId &&
+          other.impurityOreId == this.impurityOreId &&
+          other.impurityShare == this.impurityShare &&
+          other.qualityRoll == this.qualityRoll &&
+          other.colorArgb == this.colorArgb &&
+          other.forgingSkill == this.forgingSkill &&
+          other.createdAtMillis == this.createdAtMillis &&
+          other.equippedSlot == this.equippedSlot);
+}
+
+class ItemsTableCompanion extends UpdateCompanion<ItemRow> {
+  final Value<String> id;
+  final Value<String> recipeId;
+  final Value<String> primaryOreId;
+  final Value<String?> impurityOreId;
+  final Value<double> impurityShare;
+  final Value<int> qualityRoll;
+  final Value<int> colorArgb;
+  final Value<int> forgingSkill;
+  final Value<int> createdAtMillis;
+  final Value<String?> equippedSlot;
+  final Value<int> rowid;
+  const ItemsTableCompanion({
+    this.id = const Value.absent(),
+    this.recipeId = const Value.absent(),
+    this.primaryOreId = const Value.absent(),
+    this.impurityOreId = const Value.absent(),
+    this.impurityShare = const Value.absent(),
+    this.qualityRoll = const Value.absent(),
+    this.colorArgb = const Value.absent(),
+    this.forgingSkill = const Value.absent(),
+    this.createdAtMillis = const Value.absent(),
+    this.equippedSlot = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ItemsTableCompanion.insert({
+    required String id,
+    required String recipeId,
+    required String primaryOreId,
+    this.impurityOreId = const Value.absent(),
+    required double impurityShare,
+    required int qualityRoll,
+    required int colorArgb,
+    required int forgingSkill,
+    required int createdAtMillis,
+    this.equippedSlot = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       recipeId = Value(recipeId),
+       primaryOreId = Value(primaryOreId),
+       impurityShare = Value(impurityShare),
+       qualityRoll = Value(qualityRoll),
+       colorArgb = Value(colorArgb),
+       forgingSkill = Value(forgingSkill),
+       createdAtMillis = Value(createdAtMillis);
+  static Insertable<ItemRow> custom({
+    Expression<String>? id,
+    Expression<String>? recipeId,
+    Expression<String>? primaryOreId,
+    Expression<String>? impurityOreId,
+    Expression<double>? impurityShare,
+    Expression<int>? qualityRoll,
+    Expression<int>? colorArgb,
+    Expression<int>? forgingSkill,
+    Expression<int>? createdAtMillis,
+    Expression<String>? equippedSlot,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (recipeId != null) 'recipe_id': recipeId,
+      if (primaryOreId != null) 'primary_ore_id': primaryOreId,
+      if (impurityOreId != null) 'impurity_ore_id': impurityOreId,
+      if (impurityShare != null) 'impurity_share': impurityShare,
+      if (qualityRoll != null) 'quality_roll': qualityRoll,
+      if (colorArgb != null) 'color_argb': colorArgb,
+      if (forgingSkill != null) 'forging_skill': forgingSkill,
+      if (createdAtMillis != null) 'created_at_millis': createdAtMillis,
+      if (equippedSlot != null) 'equipped_slot': equippedSlot,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ItemsTableCompanion copyWith({
+    Value<String>? id,
+    Value<String>? recipeId,
+    Value<String>? primaryOreId,
+    Value<String?>? impurityOreId,
+    Value<double>? impurityShare,
+    Value<int>? qualityRoll,
+    Value<int>? colorArgb,
+    Value<int>? forgingSkill,
+    Value<int>? createdAtMillis,
+    Value<String?>? equippedSlot,
+    Value<int>? rowid,
+  }) {
+    return ItemsTableCompanion(
+      id: id ?? this.id,
+      recipeId: recipeId ?? this.recipeId,
+      primaryOreId: primaryOreId ?? this.primaryOreId,
+      impurityOreId: impurityOreId ?? this.impurityOreId,
+      impurityShare: impurityShare ?? this.impurityShare,
+      qualityRoll: qualityRoll ?? this.qualityRoll,
+      colorArgb: colorArgb ?? this.colorArgb,
+      forgingSkill: forgingSkill ?? this.forgingSkill,
+      createdAtMillis: createdAtMillis ?? this.createdAtMillis,
+      equippedSlot: equippedSlot ?? this.equippedSlot,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (recipeId.present) {
+      map['recipe_id'] = Variable<String>(recipeId.value);
+    }
+    if (primaryOreId.present) {
+      map['primary_ore_id'] = Variable<String>(primaryOreId.value);
+    }
+    if (impurityOreId.present) {
+      map['impurity_ore_id'] = Variable<String>(impurityOreId.value);
+    }
+    if (impurityShare.present) {
+      map['impurity_share'] = Variable<double>(impurityShare.value);
+    }
+    if (qualityRoll.present) {
+      map['quality_roll'] = Variable<int>(qualityRoll.value);
+    }
+    if (colorArgb.present) {
+      map['color_argb'] = Variable<int>(colorArgb.value);
+    }
+    if (forgingSkill.present) {
+      map['forging_skill'] = Variable<int>(forgingSkill.value);
+    }
+    if (createdAtMillis.present) {
+      map['created_at_millis'] = Variable<int>(createdAtMillis.value);
+    }
+    if (equippedSlot.present) {
+      map['equipped_slot'] = Variable<String>(equippedSlot.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ItemsTableCompanion(')
+          ..write('id: $id, ')
+          ..write('recipeId: $recipeId, ')
+          ..write('primaryOreId: $primaryOreId, ')
+          ..write('impurityOreId: $impurityOreId, ')
+          ..write('impurityShare: $impurityShare, ')
+          ..write('qualityRoll: $qualityRoll, ')
+          ..write('colorArgb: $colorArgb, ')
+          ..write('forgingSkill: $forgingSkill, ')
+          ..write('createdAtMillis: $createdAtMillis, ')
+          ..write('equippedSlot: $equippedSlot, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $PlayerTableTable playerTable = $PlayerTableTable(this);
   late final $OreStackTableTable oreStackTable = $OreStackTableTable(this);
+  late final $ItemsTableTable itemsTable = $ItemsTableTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -838,6 +1486,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     playerTable,
     oreStackTable,
+    itemsTable,
   ];
 }
 
@@ -1293,6 +1942,316 @@ typedef $$OreStackTableTableProcessedTableManager =
       OreStackRow,
       PrefetchHooks Function()
     >;
+typedef $$ItemsTableTableCreateCompanionBuilder = ItemsTableCompanion Function({
+  required String id,
+  required String recipeId,
+  required String primaryOreId,
+  Value<String?> impurityOreId,
+  required double impurityShare,
+  required int qualityRoll,
+  required int colorArgb,
+  required int forgingSkill,
+  required int createdAtMillis,
+  Value<String?> equippedSlot,
+  Value<int> rowid,
+});
+typedef $$ItemsTableTableUpdateCompanionBuilder = ItemsTableCompanion Function({
+  Value<String> id,
+  Value<String> recipeId,
+  Value<String> primaryOreId,
+  Value<String?> impurityOreId,
+  Value<double> impurityShare,
+  Value<int> qualityRoll,
+  Value<int> colorArgb,
+  Value<int> forgingSkill,
+  Value<int> createdAtMillis,
+  Value<String?> equippedSlot,
+  Value<int> rowid,
+});
+
+class $$ItemsTableTableFilterComposer
+    extends Composer<_$AppDatabase, $ItemsTableTable> {
+  $$ItemsTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recipeId => $composableBuilder(
+    column: $table.recipeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get primaryOreId => $composableBuilder(
+    column: $table.primaryOreId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get impurityOreId => $composableBuilder(
+    column: $table.impurityOreId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get impurityShare => $composableBuilder(
+    column: $table.impurityShare,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get qualityRoll => $composableBuilder(
+    column: $table.qualityRoll,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get colorArgb => $composableBuilder(
+    column: $table.colorArgb,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get forgingSkill => $composableBuilder(
+    column: $table.forgingSkill,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtMillis => $composableBuilder(
+    column: $table.createdAtMillis,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get equippedSlot => $composableBuilder(
+    column: $table.equippedSlot,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ItemsTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $ItemsTableTable> {
+  $$ItemsTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recipeId => $composableBuilder(
+    column: $table.recipeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get primaryOreId => $composableBuilder(
+    column: $table.primaryOreId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get impurityOreId => $composableBuilder(
+    column: $table.impurityOreId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get impurityShare => $composableBuilder(
+    column: $table.impurityShare,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get qualityRoll => $composableBuilder(
+    column: $table.qualityRoll,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get colorArgb => $composableBuilder(
+    column: $table.colorArgb,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get forgingSkill => $composableBuilder(
+    column: $table.forgingSkill,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtMillis => $composableBuilder(
+    column: $table.createdAtMillis,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get equippedSlot => $composableBuilder(
+    column: $table.equippedSlot,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ItemsTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ItemsTableTable> {
+  $$ItemsTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get recipeId =>
+      $composableBuilder(column: $table.recipeId, builder: (column) => column);
+
+  GeneratedColumn<String> get primaryOreId => $composableBuilder(
+    column: $table.primaryOreId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get impurityOreId => $composableBuilder(
+    column: $table.impurityOreId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get impurityShare => $composableBuilder(
+    column: $table.impurityShare,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get qualityRoll => $composableBuilder(
+    column: $table.qualityRoll,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get colorArgb =>
+      $composableBuilder(column: $table.colorArgb, builder: (column) => column);
+
+  GeneratedColumn<int> get forgingSkill => $composableBuilder(
+    column: $table.forgingSkill,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAtMillis => $composableBuilder(
+    column: $table.createdAtMillis,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get equippedSlot => $composableBuilder(
+    column: $table.equippedSlot,
+    builder: (column) => column,
+  );
+}
+
+class $$ItemsTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ItemsTableTable,
+          ItemRow,
+          $$ItemsTableTableFilterComposer,
+          $$ItemsTableTableOrderingComposer,
+          $$ItemsTableTableAnnotationComposer,
+          $$ItemsTableTableCreateCompanionBuilder,
+          $$ItemsTableTableUpdateCompanionBuilder,
+          (ItemRow, BaseReferences<_$AppDatabase, $ItemsTableTable, ItemRow>),
+          ItemRow,
+          PrefetchHooks Function()
+        > {
+  $$ItemsTableTableTableManager(_$AppDatabase db, $ItemsTableTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ItemsTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ItemsTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ItemsTableTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> recipeId = const Value.absent(),
+                Value<String> primaryOreId = const Value.absent(),
+                Value<String?> impurityOreId = const Value.absent(),
+                Value<double> impurityShare = const Value.absent(),
+                Value<int> qualityRoll = const Value.absent(),
+                Value<int> colorArgb = const Value.absent(),
+                Value<int> forgingSkill = const Value.absent(),
+                Value<int> createdAtMillis = const Value.absent(),
+                Value<String?> equippedSlot = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ItemsTableCompanion(
+                id: id,
+                recipeId: recipeId,
+                primaryOreId: primaryOreId,
+                impurityOreId: impurityOreId,
+                impurityShare: impurityShare,
+                qualityRoll: qualityRoll,
+                colorArgb: colorArgb,
+                forgingSkill: forgingSkill,
+                createdAtMillis: createdAtMillis,
+                equippedSlot: equippedSlot,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String recipeId,
+                required String primaryOreId,
+                Value<String?> impurityOreId = const Value.absent(),
+                required double impurityShare,
+                required int qualityRoll,
+                required int colorArgb,
+                required int forgingSkill,
+                required int createdAtMillis,
+                Value<String?> equippedSlot = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ItemsTableCompanion.insert(
+                id: id,
+                recipeId: recipeId,
+                primaryOreId: primaryOreId,
+                impurityOreId: impurityOreId,
+                impurityShare: impurityShare,
+                qualityRoll: qualityRoll,
+                colorArgb: colorArgb,
+                forgingSkill: forgingSkill,
+                createdAtMillis: createdAtMillis,
+                equippedSlot: equippedSlot,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ItemsTableTable, ItemRow>(table),
+                  BaseReferences<_$AppDatabase, $ItemsTableTable, ItemRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ItemsTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ItemsTableTable,
+      ItemRow,
+      $$ItemsTableTableFilterComposer,
+      $$ItemsTableTableOrderingComposer,
+      $$ItemsTableTableAnnotationComposer,
+      $$ItemsTableTableCreateCompanionBuilder,
+      $$ItemsTableTableUpdateCompanionBuilder,
+      (ItemRow, BaseReferences<_$AppDatabase, $ItemsTableTable, ItemRow>),
+      ItemRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1301,4 +2260,6 @@ class $AppDatabaseManager {
       $$PlayerTableTableTableManager(_db, _db.playerTable);
   $$OreStackTableTableTableManager get oreStackTable =>
       $$OreStackTableTableTableManager(_db, _db.oreStackTable);
+  $$ItemsTableTableTableManager get itemsTable =>
+      $$ItemsTableTableTableManager(_db, _db.itemsTable);
 }

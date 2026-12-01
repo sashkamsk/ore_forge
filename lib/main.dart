@@ -5,39 +5,20 @@ import 'core/content/content_loader.dart';
 import 'data/db/app_database.dart';
 import 'data/db/save_repository.dart';
 import 'domain/models/game_content.dart';
-import 'domain/models/player_progress.dart';
-import 'features/mine/mine_screen.dart';
+import 'features/home_shell.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final content = await ContentLoader.load();
   final repository = SaveRepository(await openDatabase());
-
-  final saved = await repository.load();
-  final restored = saved?.regenerateStamina(
-    DateTime.now(),
-    max: content.config.staminaMax,
-    regenSeconds: content.config.staminaRegenSeconds,
-  );
-
-  runApp(OreForgeApp(
-    content: content,
-    repository: repository,
-    initialProgress: restored,
-  ));
+  runApp(OreForgeApp(content: content, repository: repository));
 }
 
 class OreForgeApp extends StatelessWidget {
-  const OreForgeApp({
-    super.key,
-    required this.content,
-    this.repository,
-    this.initialProgress,
-  });
+  const OreForgeApp({super.key, required this.content, this.repository});
 
   final GameContent content;
   final SaveRepository? repository;
-  final PlayerProgress? initialProgress;
 
   @override
   Widget build(BuildContext context) {
@@ -47,10 +28,7 @@ class OreForgeApp extends StatelessWidget {
       theme: ThemeData.dark(),
       home: RepositoryProvider.value(
         value: content,
-        child: MineScreen(
-          repository: repository,
-          initialProgress: initialProgress,
-        ),
+        child: HomeShell(content: content, repository: repository),
       ),
     );
   }

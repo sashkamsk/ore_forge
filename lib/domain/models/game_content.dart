@@ -19,6 +19,10 @@ class Ore {
   final int minSkill;
   final int weightBase;
 
+  /// Цвет как ARGB-int — для тинта спрайтов и смешивания сплавов.
+  int get color =>
+      0xFF000000 | int.parse(colorHex.replaceFirst('#', ''), radix: 16);
+
   factory Ore.fromJson(Map<String, dynamic> json) => Ore(
         id: json['id'] as String,
         name: json['name'] as String,
@@ -74,6 +78,39 @@ class Cave {
       );
 }
 
+class Recipe {
+  const Recipe({
+    required this.id,
+    required this.name,
+    required this.slot,
+    required this.kind,
+    required this.oreQty,
+    required this.baseSuccess,
+    required this.xpOnSuccess,
+    required this.xpOnFail,
+  });
+
+  final String id;
+  final String name;
+  final String slot;
+  final String kind;
+  final int oreQty;
+  final double baseSuccess;
+  final int xpOnSuccess;
+  final int xpOnFail;
+
+  factory Recipe.fromJson(Map<String, dynamic> json) => Recipe(
+        id: json['id'] as String,
+        name: json['name'] as String,
+        slot: json['slot'] as String,
+        kind: json['kind'] as String,
+        oreQty: (json['oreQty'] as num).toInt(),
+        baseSuccess: (json['baseSuccess'] as num).toDouble(),
+        xpOnSuccess: (json['xpOnSuccess'] as num).toInt(),
+        xpOnFail: (json['xpOnFail'] as num).toInt(),
+      );
+}
+
 class GameConfig {
   const GameConfig({
     required this.staminaMax,
@@ -124,11 +161,15 @@ class GameContent {
   GameContent({
     required this.ores,
     required this.caves,
+    required this.recipes,
     required this.config,
-  }) : oresById = {for (final ore in ores) ore.id: ore};
+  })  : oresById = {for (final ore in ores) ore.id: ore},
+        recipesById = {for (final recipe in recipes) recipe.id: recipe};
 
   final List<Ore> ores;
   final List<Cave> caves;
+  final List<Recipe> recipes;
   final GameConfig config;
   final Map<String, Ore> oresById;
+  final Map<String, Recipe> recipesById;
 }
