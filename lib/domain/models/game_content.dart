@@ -88,6 +88,8 @@ class Recipe {
     required this.baseSuccess,
     required this.xpOnSuccess,
     required this.xpOnFail,
+    required this.attack,
+    required this.defense,
   });
 
   final String id;
@@ -98,6 +100,8 @@ class Recipe {
   final double baseSuccess;
   final int xpOnSuccess;
   final int xpOnFail;
+  final int attack;
+  final int defense;
 
   factory Recipe.fromJson(Map<String, dynamic> json) => Recipe(
         id: json['id'] as String,
@@ -108,6 +112,8 @@ class Recipe {
         baseSuccess: (json['baseSuccess'] as num).toDouble(),
         xpOnSuccess: (json['xpOnSuccess'] as num).toInt(),
         xpOnFail: (json['xpOnFail'] as num).toInt(),
+        attack: (json['attack'] as num).toInt(),
+        defense: (json['defense'] as num).toInt(),
       );
 }
 

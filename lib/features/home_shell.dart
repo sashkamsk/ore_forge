@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../data/db/save_repository.dart';
+import '../domain/models/forged_item.dart';
 import '../domain/models/game_content.dart';
 import '../domain/models/player_progress.dart';
+import 'character/character_screen.dart';
 import 'forge/forge_screen.dart';
 import 'mine/mine_screen.dart';
 
@@ -19,6 +21,7 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
   PlayerProgress? _progress;
+  List<ForgedItem>? _items;
   bool _loading = true;
 
   @override
@@ -30,8 +33,10 @@ class _HomeShellState extends State<HomeShell> {
   Future<void> _reload() async {
     final repo = widget.repository;
     PlayerProgress? progress;
+    List<ForgedItem>? items;
     if (repo != null) {
       progress = await repo.load();
+      items = await repo.loadItems();
       progress = progress?.regenerateStamina(
         DateTime.now(),
         max: widget.content.config.staminaMax,
@@ -43,9 +48,11 @@ class _HomeShellState extends State<HomeShell> {
       rngSeed: 20261201,
       staminaMax: widget.content.config.staminaMax,
     );
+    items ??= const [];
     if (!mounted) return;
     setState(() {
       _progress = progress;
+      _items = items;
       _loading = false;
     });
   }
@@ -62,21 +69,25 @@ class _HomeShellState extends State<HomeShell> {
     }
 
     return Scaffold(
-      body: _index == 0
-          ? MineScreen(
-              repository: widget.repository,
-              initialProgress: _progress,
-            )
-          : ForgeScreen(
-              repository: widget.repository,
-              initialProgress: _progress,
-            ),
+      body: IndexedStack(
+        index: _index,
+        children: [
+          MineScreen(repository: widget.repository, initialProgress: _progress),
+          ForgeScreen(repository: widget.repository, initialProgress: _progress),
+          CharacterScreen(
+            repository: widget.repository,
+            initialProgress: _progress,
+            initialItems: _items,
+          ),
+        ],
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: _switch,
         destinations: const [
           NavigationDestination(icon: Icon(Icons.landscape), label: 'Шахта'),
           NavigationDestination(icon: Icon(Icons.hardware), label: 'Кузня'),
+          NavigationDestination(icon: Icon(Icons.person), label: 'Персонаж'),
         ],
       ),
     );

@@ -94,4 +94,26 @@ class SaveRepository {
           ),
         );
   }
+    Future<void> equipItem(String itemId, String slot) async {
+    await _db.transaction(() async {
+      // Снять текущий предмет из этого слота
+      await (_db.update(_db.itemsTable)
+            ..where((t) => t.equippedSlot.equals(slot)))
+          .write(ItemsTableCompanion(equippedSlot: const Value(null)));
+      // Снять этот предмет из любого другого слота (на всякий случай)
+      await (_db.update(_db.itemsTable)
+            ..where((t) => t.id.equals(itemId)))
+          .write(ItemsTableCompanion(equippedSlot: const Value(null)));
+      // Экипировать
+      await (_db.update(_db.itemsTable)
+            ..where((t) => t.id.equals(itemId)))
+          .write(ItemsTableCompanion(equippedSlot: Value(slot)));
+    });
+  }
+
+  Future<void> unequipItem(String slot) async {
+    await (_db.update(_db.itemsTable)
+          ..where((t) => t.equippedSlot.equals(slot)))
+        .write(ItemsTableCompanion(equippedSlot: const Value(null)));
+  }
 }
