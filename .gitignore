@@ -52,3 +52,8 @@ android/app/*.p12
 android/app/*.jks
 *.b64
 .env
+
+key.properties
+android/key.properties
+*.jks
+*.keystore

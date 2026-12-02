@@ -1,33 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../core/app/app_bloc.dart';
 import '../../data/db/save_repository.dart';
-import '../../domain/models/forged_item.dart';
 import '../../domain/models/game_content.dart';
-import '../../domain/models/player_progress.dart';
 import 'character_bloc.dart';
 
 class CharacterScreen extends StatelessWidget {
-  const CharacterScreen({
-    super.key,
-    this.repository,
-    this.initialProgress,
-    this.initialItems,
-  });
-
-  final SaveRepository? repository;
-  final PlayerProgress? initialProgress;
-  final List<ForgedItem>? initialItems;
+  const CharacterScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final content = context.read<GameContent>();
+    final appState = context.read<AppBloc>().state;
+    final repository = context.read<SaveRepository>();
     return BlocProvider(
       create: (_) => CharacterBloc(
         content: content,
         repository: repository,
-        initialProgress: initialProgress,
-        initialItems: initialItems,
+        initialProgress: appState.progress,
+        initialItems: appState.items,
       ),
       child: const _CharacterView(),
     );
@@ -156,7 +148,7 @@ class _SlotTile extends StatelessWidget {
   final String slotId;
   final String slotName;
   final IconData icon;
-  final ForgedItem? item;
+  final dynamic item;
   final GameContent content;
   final VoidCallback onEquip;
   final VoidCallback onUnequip;
@@ -168,7 +160,7 @@ class _SlotTile extends StatelessWidget {
         leading: Icon(icon),
         title: Text(slotName),
         subtitle: item != null
-            ? Text('${content.recipesById[item!.recipeId]?.name} (${content.oresById[item!.primaryOreId]?.name})')
+            ? Text('${content.recipesById[item.recipeId]?.name} (${content.oresById[item.primaryOreId]?.name})')
             : const Text('Пусто'),
         trailing: item != null
             ? IconButton(icon: const Icon(Icons.remove_circle_outline), onPressed: onUnequip)

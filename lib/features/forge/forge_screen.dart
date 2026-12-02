@@ -1,26 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../core/app/app_bloc.dart';
 import '../../data/db/save_repository.dart';
 import '../../domain/models/game_content.dart';
-import '../../domain/models/player_progress.dart';
 import '../../domain/services/forging_engine.dart';
 import 'forge_bloc.dart';
 
 class ForgeScreen extends StatelessWidget {
-  const ForgeScreen({super.key, this.repository, this.initialProgress});
-
-  final SaveRepository? repository;
-  final PlayerProgress? initialProgress;
+  const ForgeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final content = context.read<GameContent>();
+    final appState = context.read<AppBloc>().state;
+    final repository = context.read<SaveRepository>();
     return BlocProvider(
       create: (_) => ForgeBloc(
         content: content,
         repository: repository,
-        initialProgress: initialProgress,
+        initialProgress: appState.progress,
       ),
       child: const _ForgeView(),
     );

@@ -1,24 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../core/app/app_bloc.dart';
 import '../../domain/models/battle.dart';
 import '../../domain/models/game_content.dart';
-import '../../domain/models/player_progress.dart';
 import 'battle_bloc.dart';
 
 class BattleScreen extends StatelessWidget {
-  const BattleScreen({super.key, this.initialProgress});
-
-  final PlayerProgress? initialProgress;
+  const BattleScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final content = context.read<GameContent>();
     return BlocProvider(
-      create: (_) => BattleBloc(
-        content: content,
-        initialProgress: initialProgress,
-      ),
+      create: (_) => BattleBloc(content: content),
       child: const _BattleView(),
     );
   }
@@ -47,14 +42,14 @@ class _BattleViewState extends State<_BattleView> {
           final battle = state.battleState;
 
           if (battle == null) {
+            final appState = context.read<AppBloc>().state;
+            final stats = appState.stats;
             return Center(
               child: ElevatedButton(
                 onPressed: () {
-                  bloc.add(const BattleStarted(
-                    playerAttack: 10,
-                    playerDefenseByZone: {
-                      'head': 2, 'torso': 4, 'arms': 2, 'legs': 2,
-                    },
+                  bloc.add(BattleStarted(
+                    playerAttack: stats.attack,
+                    playerDefenseByZone: stats.defense,
                   ));
                 },
                 child: const Text('Начать бой'),

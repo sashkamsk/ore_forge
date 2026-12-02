@@ -1,26 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../core/app/app_bloc.dart';
 import '../../data/db/save_repository.dart';
 import '../../domain/models/game_content.dart';
-import '../../domain/models/player_progress.dart';
 import 'mining_bloc.dart';
 
 class MineScreen extends StatelessWidget {
-  const MineScreen({super.key, this.repository, this.initialProgress});
-
-  final SaveRepository? repository;
-  final PlayerProgress? initialProgress;
+  const MineScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final content = context.read<GameContent>();
+    final appState = context.read<AppBloc>().state;
+    final repository = context.read<SaveRepository>();
     return BlocProvider(
       create: (_) => MiningBloc(
         content: content,
         clock: DateTime.now,
         repository: repository,
-        initialProgress: initialProgress,
+        initialProgress: appState.progress,
       ),
       child: const _MineView(),
     );
@@ -99,10 +98,7 @@ class _MineView extends StatelessWidget {
                   dense: true,
                   leading: CircleAvatar(
                     radius: 10,
-                    backgroundColor: Color(int.parse(
-                      'FF${entry.ore.colorHex.replaceFirst('#', '')}',
-                      radix: 16,
-                    )),
+                    backgroundColor: Color(entry.ore.color),
                   ),
                   title: Text(entry.ore.name),
                   trailing:
