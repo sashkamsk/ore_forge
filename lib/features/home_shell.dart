@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'battle/battle_screen.dart';
 import '../data/db/save_repository.dart';
 import '../domain/models/forged_item.dart';
 import '../domain/models/game_content.dart';
@@ -74,6 +74,7 @@ class _HomeShellState extends State<HomeShell> {
         children: [
           MineScreen(repository: widget.repository, initialProgress: _progress),
           ForgeScreen(repository: widget.repository, initialProgress: _progress),
+          BattleScreen(initialProgress: _progress),
           CharacterScreen(
             repository: widget.repository,
             initialProgress: _progress,
@@ -85,6 +86,7 @@ class _HomeShellState extends State<HomeShell> {
         selectedIndex: _index,
         onDestinationSelected: _switch,
         destinations: const [
+          NavigationDestination(icon: Icon(Icons.gavel), label: 'Бой'),
           NavigationDestination(icon: Icon(Icons.landscape), label: 'Шахта'),
           NavigationDestination(icon: Icon(Icons.hardware), label: 'Кузня'),
           NavigationDestination(icon: Icon(Icons.person), label: 'Персонаж'),
