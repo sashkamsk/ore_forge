@@ -1,55 +1,74 @@
 name: build
+
 on:
   push:
     branches: [main]
     tags: ['v*']
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   android:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
-          distribution: temurin
+          distribution: 'zulu'
           java-version: '17'
+
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.47.5'
-          channel: stable
-          cache: true
+          flutter-version: '3.27.4'
+          channel: 'stable'
 
-      - run: flutter pub get
-      - run: flutter analyze
-      - run: flutter test
-        continue-on-error: true
+      - name: Get dependencies
+        run: flutter pub get
 
-      - run: flutter build apk --debug
-      - uses: actions/upload-artifact@v4
+      - name: Run codegen
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Run tests
+        run: flutter test
+
+      - name: Build debug APK
+        if: startsWith(github.ref, 'refs/heads/')
+        run: flutter build apk --debug
+
+      - name: Upload debug APK
+        if: startsWith(github.ref, 'refs/heads/')
+        uses: actions/upload-artifact@v4
         with:
           name: debug-apk
           path: build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 7
 
-      - if: startsWith(github.ref, 'refs/tags/v')
+      - name: Decode keystore
+        if: startsWith(github.ref, 'refs/tags/')
+        run: echo "${{ secrets.RELEASE_KEYSTORE }}" | base64 -d > android/app/release-key.jks
+
+      - name: Create key.properties
+        if: startsWith(github.ref, 'refs/tags/')
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/app-release.p12
-          cat > android/key.properties <<EOF
-          storePassword=${{ secrets.KEYSTORE_PASSWORD }}
-          keyPassword=${{ secrets.KEY_PASSWORD }}
-          keyAlias=${{ secrets.KEY_ALIAS }}
-          storeFile=app-release.p12
-          EOF
+          echo "storePassword=${{ secrets.RELEASE_KEYSTORE_PASSWORD }}" > android/key.properties
+          echo "keyPassword=${{ secrets.RELEASE_KEY_PASSWORD }}" >> android/key.properties
+          echo "keyAlias=ore-forge" >> android/key.properties
+          echo "storeFile=release-key.jks" >> android/key.properties
 
-      - if: startsWith(github.ref, 'refs/tags/v')
-        run: |
-          flutter build appbundle --release
-          flutter build apk --release
+      - name: Build release AAB and APK
+        if: startsWith(github.ref, 'refs/tags/')
+        run: flutter build apk --release && flutter build appbundle --release
 
-      - if: startsWith(github.ref, 'refs/tags/v')
+      - name: Upload release
+        if: startsWith(github.ref, 'refs/tags/')
         uses: actions/upload-artifact@v4
         with:
           name: release
           path: |
             build/app/outputs/bundle/release/app-release.aab
             build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
