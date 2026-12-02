@@ -8,9 +8,10 @@ void main() {
     final content = await ContentLoader.load();
 
     expect(content.ores.length, 6);
-    expect(content.caves.length, 4);
-    expect(content.recipes.length, 7);
+    expect(content.caves.length, 6);
+    expect(content.recipes.length, 20);
     expect(content.config.staminaMax, 100);
+    expect(content.config.staminaRegenSeconds, 120);
     expect(content.ores.map((o) => o.tier).toList(), [1, 2, 3, 4, 5, 6]);
 
     for (final cave in content.caves) {

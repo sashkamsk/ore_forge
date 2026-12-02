@@ -1,6 +1,6 @@
 {
-  "stamina": {"max": 100, "regenSeconds": 180},
-  "mining": {"skillWeightK": 0.012, "pityThreshold": 25, "pityMinTier": 3},
-  "forging": {"skillBonus": 0.015, "tierPenalty": 0.12, "refundOnFail": 0.4},
+  "stamina": {"max": 100, "regenSeconds": 120},
+  "mining": {"skillWeightK": 0.015, "pityThreshold": 20, "pityMinTier": 3},
+  "forging": {"skillBonus": 0.012, "tierPenalty": 0.10, "refundOnFail": 0.40},
   "alloy": {"minImpurityShare": 0.10, "maxImpurityShare": 0.30}
 }
