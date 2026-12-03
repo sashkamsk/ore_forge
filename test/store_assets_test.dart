@@ -6,23 +6,41 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('render RuStore icon and feature graphic', () async {
-    await _render(512, 512, 'store/icon_512.png', (c, size) {
-      _background(c, size);
-      _mark(c, ui.Offset(size.width * 0.5 - 54 * 3.4, size.height * 0.5 - 54 * 3.4), 3.4);
-    });
+  test('render RuStore icon, feature graphic and launcher mipmaps', () async {
+    await _render(512, 512, 'store/icon_512.png', _icon);
+    await _render(1024, 500, 'store/feature_1024x500.png', _feature);
 
-    await _render(1024, 500, 'store/feature_1024x500.png', (c, size) {
-      _background(c, size);
-      _mark(c, const ui.Offset(70, 90), 3.0);
-      _text(c, 'Кузнец и Воин', const ui.Offset(430, 170), 64, ui.FontWeight.w800,
-          const ui.Color(0xFFF5EDE4));
-      _text(c, 'Добывай. Куй. Побеждай.', const ui.Offset(432, 260), 34, ui.FontWeight.w600,
-          const ui.Color(0xFFFFA23E));
-      _text(c, 'Офлайн-RPG о ремесле и зональных поединках', const ui.Offset(432, 320), 24,
-          ui.FontWeight.w400, const ui.Color(0xFFC9BBAE));
-    });
+    const mipmaps = {
+      'mipmap-mdpi': 48,
+      'mipmap-hdpi': 72,
+      'mipmap-xhdpi': 96,
+      'mipmap-xxhdpi': 144,
+      'mipmap-xxxhdpi': 192,
+    };
+    for (final entry in mipmaps.entries) {
+      final size = entry.value;
+      await _render(size, size,
+          'android/app/src/main/res/${entry.key}/ic_launcher.png', _icon);
+    }
   });
+}
+
+void _icon(ui.Canvas c, ui.Size size) {
+  _background(c, size);
+  final s = size.width / 150.0;
+  final o = ui.Offset((size.width - 108 * s) / 2, (size.height - 108 * s) / 2);
+  _mark(c, o, s);
+}
+
+void _feature(ui.Canvas c, ui.Size size) {
+  _background(c, size);
+  _mark(c, const ui.Offset(70, 90), 3.0);
+  _text(c, 'Кузнец и Воин', const ui.Offset(430, 170), 64, ui.FontWeight.w800,
+      const ui.Color(0xFFF5EDE4));
+  _text(c, 'Добывай. Куй. Побеждай.', const ui.Offset(432, 260), 34,
+      ui.FontWeight.w600, const ui.Color(0xFFFFA23E));
+  _text(c, 'Офлайн-RPG о ремесле и зональных поединках', const ui.Offset(432, 320),
+      24, ui.FontWeight.w400, const ui.Color(0xFFC9BBAE));
 }
 
 Future<void> _render(
