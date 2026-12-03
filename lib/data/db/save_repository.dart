@@ -99,11 +99,11 @@ class SaveRepository {
       // Снять текущий предмет из этого слота
       await (_db.update(_db.itemsTable)
             ..where((t) => t.equippedSlot.equals(slot)))
-          .write(ItemsTableCompanion(equippedSlot: const Value(null)));
+          .write(const ItemsTableCompanion(equippedSlot: Value(null)));
       // Снять этот предмет из любого другого слота (на всякий случай)
       await (_db.update(_db.itemsTable)
             ..where((t) => t.id.equals(itemId)))
-          .write(ItemsTableCompanion(equippedSlot: const Value(null)));
+          .write(const ItemsTableCompanion(equippedSlot: Value(null)));
       // Экипировать
       await (_db.update(_db.itemsTable)
             ..where((t) => t.id.equals(itemId)))
@@ -114,6 +114,6 @@ class SaveRepository {
   Future<void> unequipItem(String slot) async {
     await (_db.update(_db.itemsTable)
           ..where((t) => t.equippedSlot.equals(slot)))
-        .write(ItemsTableCompanion(equippedSlot: const Value(null)));
+        .write(const ItemsTableCompanion(equippedSlot: Value(null)));
   }
 }

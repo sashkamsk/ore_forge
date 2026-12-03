@@ -226,7 +226,7 @@ class _StatChip extends StatelessWidget {
       decoration: BoxDecoration(
         color: ForgePalette.surfaceHigh,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: color.withOpacity(0.5)),
+        border: Border.all(color: color.withValues(alpha: 0.5)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

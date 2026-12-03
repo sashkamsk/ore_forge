@@ -22,14 +22,19 @@ void main() {
   test('детерминизм при одинаковом seed', () {
     final a = BattleEngine(random: Random(42));
     final b = BattleEngine(random: Random(42));
-    final state = BattleState(
-      playerHp: 50, botHp: 50, playerMaxHp: 50, botMaxHp: 50,
-      turn: 0, log: const [],
-      playerDefenseByZone: const {'head': 2, 'torso': 4, 'arms': 2, 'legs': 2},
-      botDefenseByZone: const {'head': 2, 'torso': 4, 'arms': 2, 'legs': 2},
-      playerAttack: 10, botAttack: 10,
+    const state = BattleState(
+      playerHp: 50,
+      botHp: 50,
+      playerMaxHp: 50,
+      botMaxHp: 50,
+      turn: 0,
+      log: [],
+      playerDefenseByZone: {'head': 2, 'torso': 4, 'arms': 2, 'legs': 2},
+      botDefenseByZone: {'head': 2, 'torso': 4, 'arms': 2, 'legs': 2},
+      playerAttack: 10,
+      botAttack: 10,
     );
-    final action = const TurnAction(attackZone: 'head', blockZone: 'torso');
+    const action = TurnAction(attackZone: 'head', blockZone: 'torso');
     expect(a.resolveTurn(state, action), b.resolveTurn(state, action));
   });
 }

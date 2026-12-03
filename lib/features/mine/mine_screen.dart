@@ -93,6 +93,7 @@ class _MineView extends StatelessWidget {
           final toNext = state.progress.stamina >= cfg.staminaMax
               ? 0
               : (regen - (elapsed % regen)).clamp(0, regen);
+          final regenSuffix = '${toNext.toString()}с';
 
           return Scrollbar(
             child: ListView(
@@ -156,7 +157,9 @@ class _MineView extends StatelessWidget {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          toNext == 0 ? 'Полный запас сил' : '+1 через ${toNext}с',
+                          toNext == 0
+                              ? 'Полный запас сил'
+                              : '+1 через $regenSuffix',
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ],
@@ -180,7 +183,7 @@ class _MineView extends StatelessWidget {
                   icon: const Icon(Icons.construction),
                   label: Text(canMine
                       ? 'Копать (−${cave.staminaCost})'
-                      : 'Восстановление ${toNext}с'),
+                      : 'Восстановление $regenSuffix'),
                 ),
                 const SizedBox(height: 16),
                 Text('Шансы жилы',
@@ -191,33 +194,13 @@ class _MineView extends StatelessWidget {
                   runSpacing: 8,
                   children: [
                     for (final e in chances.entries)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: ForgePalette.surfaceHigh,
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            color: Color(content.oresById[e.key]!.color)
-                                .withOpacity(0.6),
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            CircleAvatar(
-                              radius: 6,
-                              backgroundColor:
-                                  Color(content.oresById[e.key]!.color),
-                            ),
-                            const SizedBox(width: 6),
-                            Text(
-                              '${content.oresById[e.key]!.name} '
-                              '${(e.value * 100).toStringAsFixed(0)}%',
-                              style: Theme.of(context).textTheme.labelMedium,
-                            ),
-                          ],
-                        ),
+                      _OreBadge(
+                        color: Color(content.oresById[e.key]!.color),
+                        label:
+                            '${content.oresById[e.key]!.name} ${(e.value * 100).toStringAsFixed(0)}%',
+                        background: ForgePalette.surfaceHigh,
+                        borderColor: Color(content.oresById[e.key]!.color)
+                            .withValues(alpha: 0.6),
                       ),
                   ],
                 ),
@@ -229,29 +212,11 @@ class _MineView extends StatelessWidget {
                   runSpacing: 8,
                   children: [
                     for (final o in content.ores)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: ForgePalette.surface,
-                          borderRadius: BorderRadius.circular(10),
-                          border:
-                              Border.all(color: ForgePalette.outlineVariant),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            CircleAvatar(
-                              radius: 6,
-                              backgroundColor: Color(o.color),
-                            ),
-                            const SizedBox(width: 6),
-                            Text(
-                              '${o.name} ×${state.progress.oreCounts[o.id] ?? 0}',
-                              style: Theme.of(context).textTheme.labelMedium,
-                            ),
-                          ],
-                        ),
+                      _OreBadge(
+                        color: Color(o.color),
+                        label: '${o.name} ×${state.progress.oreCounts[o.id] ?? 0}',
+                        background: ForgePalette.surface,
+                        borderColor: ForgePalette.outlineVariant,
                       ),
                   ],
                 ),
@@ -284,6 +249,40 @@ class _MineView extends StatelessWidget {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+class _OreBadge extends StatelessWidget {
+  const _OreBadge({
+    required this.color,
+    required this.label,
+    required this.background,
+    required this.borderColor,
+  });
+
+  final Color color;
+  final String label;
+  final Color background;
+  final Color borderColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: borderColor),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          CircleAvatar(radius: 6, backgroundColor: color),
+          const SizedBox(width: 6),
+          Text(label, style: Theme.of(context).textTheme.labelMedium),
+        ],
       ),
     );
   }

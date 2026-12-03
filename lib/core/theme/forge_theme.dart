@@ -24,7 +24,7 @@ class ForgePalette {
 
 class ForgeTheme {
   static ThemeData dark() {
-    final scheme = const ColorScheme.dark(
+    const scheme = ColorScheme.dark(
       primary: ForgePalette.ember,
       onPrimary: Color(0xFF2A1608),
       primaryContainer: ForgePalette.primaryContainer,
@@ -126,12 +126,12 @@ class ForgeTheme {
         activeTrackColor: ForgePalette.ember,
         inactiveTrackColor: ForgePalette.surfaceHigh,
         thumbColor: ForgePalette.ember,
-        overlayColor: ForgePalette.ember.withOpacity(0.15),
+        overlayColor: ForgePalette.ember.withValues(alpha: 0.15),
         valueIndicatorColor: ForgePalette.emberDeep,
         valueIndicatorTextStyle: const TextStyle(color: Color(0xFF2A1608)),
       ),
       scrollbarTheme: ScrollbarThemeData(
-        thumbColor: WidgetStatePropertyAll(ForgePalette.ember.withOpacity(0.55)),
+        thumbColor: WidgetStatePropertyAll(ForgePalette.ember.withValues(alpha: 0.55)),
         trackColor: const WidgetStatePropertyAll(ForgePalette.surfaceHigh),
         thickness: const WidgetStatePropertyAll(6),
         radius: const Radius.circular(3),
