@@ -9,6 +9,7 @@ import '../../domain/models/battle.dart';
 import '../../domain/models/game_content.dart';
 import '../../domain/models/player_progress.dart';
 import '../../domain/services/battle_engine.dart';
+import '../../domain/services/bot_profile.dart';
 
 abstract class BattleEvent extends Equatable {
   const BattleEvent();
@@ -94,20 +95,20 @@ class BattleBloc extends Bloc<BattleEvent, BattleStateModel> {
     final stats = appBloc?.state.stats ?? (attack: 0, defense: <String, int>{});
     final level = progress.level;
 
-    final botHp = 30 + level * 5;
+    final bot = BotProfile.forLevel(level);
     final playerMax = 50 + level * 10;
 
     final battle = BattleState(
       playerHp: playerMax,
-      botHp: botHp,
+      botHp: bot.hp,
       playerMaxHp: playerMax,
-      botMaxHp: botHp,
+      botMaxHp: bot.hp,
       turn: 0,
       log: const [],
       playerDefenseByZone: stats.defense,
-      botDefenseByZone: const {'head': 2, 'torso': 4, 'arms': 2, 'legs': 2},
+      botDefenseByZone: bot.defenseByZone,
       playerAttack: stats.attack,
-      botAttack: 5 + level,
+      botAttack: bot.attack,
     );
 
     emit(state.copyWith(battleState: battle, clearOutcome: true, playerProgress: progress));
