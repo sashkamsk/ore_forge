@@ -117,6 +117,44 @@ class Recipe {
       );
 }
 
+/// Уровень арены: множитель силы противника и награда опытом.
+class Arena {
+  const Arena({
+    required this.id,
+    required this.name,
+    required this.unlockLevel,
+    required this.difficulty,
+    required this.xpWin,
+    required this.xpLose,
+  });
+
+  final String id;
+  final String name;
+  final int unlockLevel;
+  final double difficulty;
+  final int xpWin;
+  final int xpLose;
+
+  /// Используется, если arenas.json отсутствует или пуст.
+  static const fallback = Arena(
+    id: 'arena_common',
+    name: 'Общий круг',
+    unlockLevel: 1,
+    difficulty: 1.0,
+    xpWin: 50,
+    xpLose: 10,
+  );
+
+  factory Arena.fromJson(Map<String, dynamic> json) => Arena(
+        id: json['id'] as String,
+        name: json['name'] as String,
+        unlockLevel: (json['unlockLevel'] as num).toInt(),
+        difficulty: (json['difficulty'] as num).toDouble(),
+        xpWin: (json['xpWin'] as num).toInt(),
+        xpLose: (json['xpLose'] as num).toInt(),
+      );
+}
+
 class GameConfig {
   const GameConfig({
     required this.staminaMax,
@@ -169,13 +207,21 @@ class GameContent {
     required this.caves,
     required this.recipes,
     required this.config,
+    this.arenas = const [],
   })  : oresById = {for (final ore in ores) ore.id: ore},
-        recipesById = {for (final recipe in recipes) recipe.id: recipe};
+        recipesById = {for (final recipe in recipes) recipe.id: recipe},
+        arenasById = {for (final arena in arenas) arena.id: arena};
 
   final List<Ore> ores;
   final List<Cave> caves;
   final List<Recipe> recipes;
   final GameConfig config;
+  final List<Arena> arenas;
   final Map<String, Ore> oresById;
   final Map<String, Recipe> recipesById;
+  final Map<String, Arena> arenasById;
+
+  /// Арены для UI: если контент не загрузился, показываем базовую.
+  List<Arena> get effectiveArenas =>
+      arenas.isEmpty ? const [Arena.fallback] : arenas;
 }

@@ -55,6 +55,7 @@ class _BattleViewState extends State<_BattleView> {
 
   @override
   Widget build(BuildContext context) {
+    final content = context.read<GameContent>();
     return Scaffold(
       appBar: AppBar(
         title: const Text('Бой'),
@@ -71,10 +72,14 @@ class _BattleViewState extends State<_BattleView> {
           final battle = state.battleState;
           if (battle == null) return _StartCard(muted: _muted);
 
+          final arenaName =
+              content.arenasById[state.arenaId]?.name ?? Arena.fallback.name;
+
           return Stack(
             children: [
               _Arena(
                 battle: battle,
+                arenaName: arenaName,
                 attackZone: _attackZone,
                 blockZone: _blockZone,
                 onAttack: (z) => setState(() => _attackZone = z),
@@ -101,43 +106,88 @@ class _StartCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<AppBloc, AppState>(
-      builder: (context, app) {
-        final stats = app.stats;
-        final hasWeapon = stats.attack > 0;
-        return Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text('⚔', style: TextStyle(fontSize: 56)),
-                const SizedBox(height: 12),
-                Text('Арена', style: Theme.of(context).textTheme.headlineSmall),
-                const SizedBox(height: 8),
-                Text(
-                  'Атака ${stats.attack} · Защита '
-                  '${stats.defense.entries.where((e) => e.value > 0).map((e) => '${zoneLabels[e.key]} ${e.value}').join(', ')}',
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyMedium,
+    final content = context.read<GameContent>();
+    final arenas = content.effectiveArenas;
+
+    return BlocBuilder<BattleBloc, BattleStateModel>(
+      builder: (context, battleState) {
+        return BlocBuilder<AppBloc, AppState>(
+          builder: (context, app) {
+            final stats = app.stats;
+            final hasWeapon = stats.attack > 0;
+            final level = app.progress.level;
+            final selected = content.arenasById[battleState.arenaId] ??
+                arenas.first;
+            final defenseText = stats.defense.entries
+                .where((e) => e.value > 0)
+                .map((e) => '${zoneLabels[e.key]} ${e.value}')
+                .join(', ');
+
+            return Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text('⚔', style: TextStyle(fontSize: 56)),
+                    const SizedBox(height: 12),
+                    Text('Арена',
+                        style: Theme.of(context).textTheme.headlineSmall),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Атака ${stats.attack} · Защита '
+                      '${defenseText.isEmpty ? 'нет' : defenseText}',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    const SizedBox(height: 16),
+                    Text('Круг', style: Theme.of(context).textTheme.titleSmall),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      alignment: WrapAlignment.center,
+                      children: [
+                        for (final arena in arenas)
+                          ChoiceChip(
+                            label: Text(level >= arena.unlockLevel
+                                ? arena.name
+                                : '${arena.name} · ур. ${arena.unlockLevel}'),
+                            selected: arena.id == selected.id,
+                            onSelected: level >= arena.unlockLevel
+                                ? (_) => context
+                                    .read<BattleBloc>()
+                                    .add(ArenaSelected(arena.id))
+                                : null,
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Сила противника ×${selected.difficulty.toStringAsFixed(2)}'
+                      ' · опыт +${selected.xpWin} за победу',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 8),
+                    if (!hasWeapon)
+                      const Text(
+                        'Сначала выкуй и надень оружие в кузне и у персонажа.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.amber),
+                      ),
+                    const SizedBox(height: 20),
+                    FilledButton.icon(
+                      onPressed: () =>
+                          context.read<BattleBloc>().add(const BattleStarted()),
+                      icon: const Icon(Icons.sports_kabaddi),
+                      label: const Text('Начать бой'),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 8),
-                if (!hasWeapon)
-                  const Text(
-                    'Сначала выкуй и надень оружие в кузне и у персонажа.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.amber),
-                  ),
-                const SizedBox(height: 20),
-                FilledButton.icon(
-                  onPressed: () =>
-                      context.read<BattleBloc>().add(const BattleStarted()),
-                  icon: const Icon(Icons.sports_kabaddi),
-                  label: const Text('Начать бой'),
-                ),
-              ],
-            ),
-          ),
+              ),
+            );
+          },
         );
       },
     );
@@ -147,6 +197,7 @@ class _StartCard extends StatelessWidget {
 class _Arena extends StatelessWidget {
   const _Arena({
     required this.battle,
+    required this.arenaName,
     required this.attackZone,
     required this.blockZone,
     required this.onAttack,
@@ -158,6 +209,7 @@ class _Arena extends StatelessWidget {
   });
 
   final BattleState battle;
+  final String arenaName;
   final String attackZone;
   final String blockZone;
   final ValueChanged<String> onAttack;
@@ -183,6 +235,8 @@ class _Arena extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.all(12),
         children: [
+          Text(arenaName, style: Theme.of(context).textTheme.titleSmall),
+          const SizedBox(height: 8),
           Row(
             children: [
               Expanded(

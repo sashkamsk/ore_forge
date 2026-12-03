@@ -1,0 +1,6 @@
+[
+  {"id":"arena_training","name":"Тренировочный круг","unlockLevel":1,"difficulty":0.75,"xpWin":30,"xpLose":8},
+  {"id":"arena_common","name":"Общий круг","unlockLevel":1,"difficulty":1.0,"xpWin":50,"xpLose":10},
+  {"id":"arena_veteran","name":"Круг ветеранов","unlockLevel":10,"difficulty":1.35,"xpWin":80,"xpLose":14},
+  {"id":"arena_champion","name":"Круг чемпионов","unlockLevel":20,"difficulty":1.75,"xpWin":120,"xpLose":20}
+]

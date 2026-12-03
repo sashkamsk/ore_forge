@@ -25,6 +25,13 @@ class BattleRestarted extends BattleEvent {
   const BattleRestarted();
 }
 
+class ArenaSelected extends BattleEvent {
+  const ArenaSelected(this.arenaId);
+  final String arenaId;
+  @override
+  List<Object?> get props => [arenaId];
+}
+
 class TurnSubmitted extends BattleEvent {
   const TurnSubmitted(this.action);
   final TurnAction action;
@@ -41,26 +48,30 @@ class BattleStateModel extends Equatable {
     this.battleState,
     this.outcome,
     required this.playerProgress,
+    this.arenaId = 'arena_common',
   });
 
   final BattleState? battleState;
   final BattleOutcome? outcome;
   final PlayerProgress playerProgress;
+  final String arenaId;
 
   BattleStateModel copyWith({
     BattleState? battleState,
     BattleOutcome? outcome,
     bool clearOutcome = false,
     PlayerProgress? playerProgress,
+    String? arenaId,
   }) =>
       BattleStateModel(
         battleState: battleState ?? this.battleState,
         outcome: clearOutcome ? null : (outcome ?? this.outcome),
         playerProgress: playerProgress ?? this.playerProgress,
+        arenaId: arenaId ?? this.arenaId,
       );
 
   @override
-  List<Object?> get props => [battleState, outcome, playerProgress];
+  List<Object?> get props => [battleState, outcome, playerProgress, arenaId];
 }
 
 class BattleBloc extends Bloc<BattleEvent, BattleStateModel> {
@@ -80,6 +91,9 @@ class BattleBloc extends Bloc<BattleEvent, BattleStateModel> {
         )) {
     on<BattleStarted>(_onStart);
     on<BattleRestarted>(_onStart);
+    on<ArenaSelected>((e, emit) {
+      if (e.arenaId != state.arenaId) emit(state.copyWith(arenaId: e.arenaId));
+    });
     on<TurnSubmitted>(_onTurn);
     on<BattleOutcomeDismissed>(
         (e, emit) => emit(state.copyWith(clearOutcome: true)));
@@ -90,12 +104,29 @@ class BattleBloc extends Bloc<BattleEvent, BattleStateModel> {
   final AppBloc? appBloc;
   final BattleEngine _engine;
 
+  Arena _arenaById(String id) {
+    final found = content.arenasById[id];
+    if (found != null) return found;
+    return content.arenas.isEmpty ? Arena.fallback : content.arenas.first;
+  }
+
+  /// Если выбранная арена ещё закрыта — берём лучшую из открытых.
+  Arena _arenaForLevel(String id, int level) {
+    final arena = _arenaById(id);
+    if (level >= arena.unlockLevel) return arena;
+    final unlocked = content.arenas.where((a) => a.unlockLevel <= level);
+    if (unlocked.isEmpty) return Arena.fallback;
+    return unlocked
+        .reduce((a, b) => a.unlockLevel >= b.unlockLevel ? a : b);
+  }
+
   void _onStart(BattleEvent event, Emitter<BattleStateModel> emit) {
     final progress = appBloc?.state.progress ?? state.playerProgress;
     final stats = appBloc?.state.stats ?? (attack: 0, defense: <String, int>{});
     final level = progress.level;
 
-    final bot = BotProfile.forLevel(level);
+    final arena = _arenaForLevel(state.arenaId, level);
+    final bot = BotProfile.forLevel(level, difficulty: arena.difficulty);
     final playerMax = 50 + level * 10;
 
     final battle = BattleState(
@@ -111,7 +142,12 @@ class BattleBloc extends Bloc<BattleEvent, BattleStateModel> {
       botAttack: bot.attack,
     );
 
-    emit(state.copyWith(battleState: battle, clearOutcome: true, playerProgress: progress));
+    emit(state.copyWith(
+      battleState: battle,
+      clearOutcome: true,
+      playerProgress: progress,
+      arenaId: arena.id,
+    ));
   }
 
   Future<void> _onTurn(TurnSubmitted event, Emitter<BattleStateModel> emit) async {
@@ -123,7 +159,8 @@ class BattleBloc extends Bloc<BattleEvent, BattleStateModel> {
 
     if (next.isFinished) {
       final won = next.isPlayerAlive && !next.isBotAlive;
-      final xp = won ? 50 : 10;
+      final arena = _arenaById(state.arenaId);
+      final xp = won ? arena.xpWin : arena.xpLose;
       final base = appBloc?.state.progress ?? state.playerProgress;
       final updated = base.addXp(xp);
       await repository?.save(updated);
