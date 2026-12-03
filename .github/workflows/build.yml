@@ -60,10 +60,23 @@ jobs:
           path: build/app/outputs/flutter-apk/app-debug.apk
           retention-days: 7
 
+      - name: Inspect keystore secret (metadata only)
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          RAW="${{ secrets.RELEASE_KEYSTORE }}"
+          echo "raw_length=${#RAW}"
+          echo "clean_length=$(printf '%s' "$RAW" | tr -cd 'A-Za-z0-9+/=' | wc -c)"
+          echo "has_header=$(printf '%s' "$RAW" | grep -c -- '-----BEGIN' || true)"
+
       - name: Decode keystore
         if: startsWith(github.ref, 'refs/tags/')
         run: |
-          echo "${{ secrets.RELEASE_KEYSTORE }}" | tr -d '\r\n\t ' | base64 -d > android/app/release-key.jks
+          RAW="${{ secrets.RELEASE_KEYSTORE }}"
+          if printf '%s' "$RAW" | grep -q -- '-----BEGIN'; then
+            printf '%s' "$RAW" | sed -n '/-----BEGIN/,/-----END/p' | grep -v -- '-----' | tr -d '\r\n\t ' | base64 -d > android/app/release-key.jks
+          else
+            printf '%s' "$RAW" | tr -cd 'A-Za-z0-9+/=' | base64 -d > android/app/release-key.jks
+          fi
           test -s android/app/release-key.jks
           ls -l android/app/release-key.jks
 
