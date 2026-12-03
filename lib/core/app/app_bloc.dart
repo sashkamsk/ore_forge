@@ -5,6 +5,7 @@ import '../../data/db/save_repository.dart';
 import '../../domain/models/forged_item.dart';
 import '../../domain/models/game_content.dart';
 import '../../domain/models/player_progress.dart';
+import '../../domain/services/item_stats.dart';
 
 abstract class AppEvent extends Equatable {
   const AppEvent();
@@ -53,22 +54,8 @@ class AppState extends Equatable {
     return map;
   }
 
-  ({int attack, Map<String, int> defense}) get stats {
-    int attack = 0;
-    final defense = <String, int>{};
-    for (final item in items) {
-      if (item.equippedSlot == null) continue;
-      final recipe = content.recipesById[item.recipeId];
-      if (recipe == null) continue;
-      final qualityMult = 1.0 + item.qualityRoll / 1000.0;
-      attack += (recipe.attack * qualityMult).round();
-      final def = (recipe.defense * qualityMult).round();
-      if (def > 0) {
-        defense[item.equippedSlot!] = (defense[item.equippedSlot!] ?? 0) + def;
-      }
-    }
-    return (attack: attack, defense: defense);
-  }
+  ({int attack, Map<String, int> defense}) get stats =>
+      ItemStats.compute(items: items, content: content);
 
   AppState copyWith({PlayerProgress? progress, List<ForgedItem>? items}) =>
       AppState(
