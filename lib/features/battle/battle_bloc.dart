@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../core/app/app_bloc.dart';
+import '../../data/db/save_repository.dart';
 import '../../domain/models/battle.dart';
 import '../../domain/models/game_content.dart';
 import '../../domain/models/player_progress.dart';
@@ -15,14 +17,11 @@ abstract class BattleEvent extends Equatable {
 }
 
 class BattleStarted extends BattleEvent {
-  const BattleStarted({
-    required this.playerAttack,
-    required this.playerDefenseByZone,
-  });
-  final int playerAttack;
-  final Map<String, int> playerDefenseByZone;
-  @override
-  List<Object?> get props => [playerAttack, playerDefenseByZone];
+  const BattleStarted();
+}
+
+class BattleRestarted extends BattleEvent {
+  const BattleRestarted();
 }
 
 class TurnSubmitted extends BattleEvent {
@@ -32,8 +31,8 @@ class TurnSubmitted extends BattleEvent {
   List<Object?> get props => [action];
 }
 
-class BattleFinished extends BattleEvent {
-  const BattleFinished();
+class BattleOutcomeDismissed extends BattleEvent {
+  const BattleOutcomeDismissed();
 }
 
 class BattleStateModel extends Equatable {
@@ -50,11 +49,12 @@ class BattleStateModel extends Equatable {
   BattleStateModel copyWith({
     BattleState? battleState,
     BattleOutcome? outcome,
+    bool clearOutcome = false,
     PlayerProgress? playerProgress,
   }) =>
       BattleStateModel(
         battleState: battleState ?? this.battleState,
-        outcome: outcome ?? this.outcome,
+        outcome: clearOutcome ? null : (outcome ?? this.outcome),
         playerProgress: playerProgress ?? this.playerProgress,
       );
 
@@ -65,62 +65,72 @@ class BattleStateModel extends Equatable {
 class BattleBloc extends Bloc<BattleEvent, BattleStateModel> {
   BattleBloc({
     required this.content,
-    PlayerProgress? initialProgress,
+    this.repository,
+    this.appBloc,
     int rngSeed = 20261201,
   })  : _engine = BattleEngine(random: Random(rngSeed)),
         super(BattleStateModel(
-          playerProgress: initialProgress ??
+          playerProgress: appBloc?.state.progress ??
               PlayerProgress.initial(
                 now: DateTime.now(),
                 rngSeed: rngSeed,
                 staminaMax: content.config.staminaMax,
               ),
         )) {
-    on<BattleStarted>(_onStarted);
+    on<BattleStarted>(_onStart);
+    on<BattleRestarted>(_onStart);
     on<TurnSubmitted>(_onTurn);
-    on<BattleFinished>(_onFinished);
+    on<BattleOutcomeDismissed>(
+        (e, emit) => emit(state.copyWith(clearOutcome: true)));
   }
 
   final GameContent content;
+  final SaveRepository? repository;
+  final AppBloc? appBloc;
   final BattleEngine _engine;
 
-  void _onStarted(BattleStarted event, Emitter<BattleStateModel> emit) {
-    final botHp = 30 + (state.playerProgress.level * 5);
-    final botAttack = 5 + state.playerProgress.level;
-    final botDefense = {
-      'head': 2, 'torso': 4, 'arms': 2, 'legs': 2,
-    };
+  void _onStart(BattleEvent event, Emitter<BattleStateModel> emit) {
+    final progress = appBloc?.state.progress ?? state.playerProgress;
+    final stats = appBloc?.state.stats ?? (attack: 0, defense: <String, int>{});
+    final level = progress.level;
 
-    final battleState = BattleState(
-      playerHp: 50 + (state.playerProgress.level * 10),
+    final botHp = 30 + level * 5;
+    final playerMax = 50 + level * 10;
+
+    final battle = BattleState(
+      playerHp: playerMax,
       botHp: botHp,
-      playerMaxHp: 50 + (state.playerProgress.level * 10),
+      playerMaxHp: playerMax,
       botMaxHp: botHp,
       turn: 0,
       log: const [],
-      playerDefenseByZone: event.playerDefenseByZone,
-      botDefenseByZone: botDefense,
-      playerAttack: event.playerAttack,
-      botAttack: botAttack,
+      playerDefenseByZone: stats.defense,
+      botDefenseByZone: const {'head': 2, 'torso': 4, 'arms': 2, 'legs': 2},
+      playerAttack: stats.attack,
+      botAttack: 5 + level,
     );
 
-    emit(state.copyWith(battleState: battleState, outcome: null));
+    emit(state.copyWith(battleState: battle, clearOutcome: true, playerProgress: progress));
   }
 
-  void _onTurn(TurnSubmitted event, Emitter<BattleStateModel> emit) {
-    if (state.battleState == null || state.battleState!.isFinished) return;
-    final newState = _engine.resolveTurn(state.battleState!, event.action);
-    emit(state.copyWith(battleState: newState));
-  }
+  Future<void> _onTurn(TurnSubmitted event, Emitter<BattleStateModel> emit) async {
+    final current = state.battleState;
+    if (current == null || current.isFinished || state.outcome != null) return;
 
-  void _onFinished(BattleFinished event, Emitter<BattleStateModel> emit) {
-    if (state.battleState == null) return;
-    final won = state.battleState!.isPlayerAlive && !state.battleState!.isBotAlive;
-    final xp = won ? 50 : 10;
-    final newProgress = state.playerProgress.addXp(xp);
-    emit(state.copyWith(
-      outcome: BattleOutcome(playerWon: won, xpGained: xp, turns: state.battleState!.turn),
-      playerProgress: newProgress,
-    ));
+    final next = _engine.resolveTurn(current, event.action);
+    emit(state.copyWith(battleState: next));
+
+    if (next.isFinished) {
+      final won = next.isPlayerAlive && !next.isBotAlive;
+      final xp = won ? 50 : 10;
+      final base = appBloc?.state.progress ?? state.playerProgress;
+      final updated = base.addXp(xp);
+      await repository?.save(updated);
+      appBloc?.add(AppProgressChanged(updated));
+      emit(state.copyWith(
+        playerProgress: updated,
+        outcome: BattleOutcome(playerWon: won, xpGained: xp, turns: next.turn),
+      ));
+    }
   }
 }

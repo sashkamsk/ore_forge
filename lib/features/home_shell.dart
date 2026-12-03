@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'battle/battle_screen.dart';
 import 'character/character_screen.dart';
+import 'duel/duel_screen.dart';
 import 'forge/forge_screen.dart';
 import 'mine/mine_screen.dart';
 
@@ -29,6 +30,7 @@ class _HomeShellState extends State<HomeShell> {
           ForgeScreen(),
           CharacterScreen(),
           BattleScreen(),
+          DuelScreen(),
         ],
       ),
       bottomNavigationBar: NavigationBar(
@@ -39,6 +41,7 @@ class _HomeShellState extends State<HomeShell> {
           NavigationDestination(icon: Icon(Icons.hardware), label: 'Кузня'),
           NavigationDestination(icon: Icon(Icons.person), label: 'Персонаж'),
           NavigationDestination(icon: Icon(Icons.gavel), label: 'Бой'),
+          NavigationDestination(icon: Icon(Icons.sports_kabaddi), label: 'Дуэли'),
         ],
       ),
     );

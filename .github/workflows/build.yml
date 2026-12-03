@@ -32,8 +32,21 @@ jobs:
       - name: Run codegen
         run: dart run build_runner build --delete-conflicting-outputs
 
-      - name: Run tests
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Run tests and render store assets
         run: flutter test
+
+      - name: Upload store assets
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: actions/upload-artifact@v4
+        with:
+          name: store-assets
+          path: |
+            store/icon_512.png
+            store/feature_1024x500.png
+          retention-days: 30
 
       - name: Build debug APK
         if: startsWith(github.ref, 'refs/heads/')
@@ -67,7 +80,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         run: flutter build appbundle --release
 
-      - name: Upload release
+      - name: Upload release artifacts
         if: startsWith(github.ref, 'refs/tags/')
         uses: actions/upload-artifact@v4
         with:
@@ -76,3 +89,14 @@ jobs:
             build/app/outputs/bundle/release/app-release.aab
             build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
+
+      - name: Attach to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/app/outputs/bundle/release/app-release.aab
+            build/app/outputs/flutter-apk/app-release.apk
+            store/icon_512.png
+            store/feature_1024x500.png
+          generate_release_notes: true

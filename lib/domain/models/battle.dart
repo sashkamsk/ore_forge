@@ -1,12 +1,25 @@
 import 'package:equatable/equatable.dart';
 
-class TurnAction extends Equatable {
-  const TurnAction({
-    required this.attackZone,
-    required this.blockZone,
-  });
+const battleZones = ['head', 'torso', 'arms', 'legs'];
 
-  final String attackZone; // head, torso, arms, legs
+const zoneLabels = {
+  'head': 'Голова',
+  'torso': 'Корпус',
+  'arms': 'Руки',
+  'legs': 'Ноги',
+};
+
+const zoneIcons = {
+  'head': '🛡',
+  'torso': '🎽',
+  'arms': '🧤',
+  'legs': '🥾',
+};
+
+class TurnAction extends Equatable {
+  const TurnAction({required this.attackZone, required this.blockZone});
+
+  final String attackZone;
   final String blockZone;
 
   @override
@@ -25,6 +38,12 @@ class BattleState extends Equatable {
     required this.botDefenseByZone,
     required this.playerAttack,
     required this.botAttack,
+    this.playerDealt = 0,
+    this.botDealt = 0,
+    this.playerBlocked = false,
+    this.botBlocked = false,
+    this.playerCrit = false,
+    this.botCrit = false,
   });
 
   final int playerHp;
@@ -37,6 +56,12 @@ class BattleState extends Equatable {
   final Map<String, int> botDefenseByZone;
   final int playerAttack;
   final int botAttack;
+  final int playerDealt;
+  final int botDealt;
+  final bool playerBlocked;
+  final bool botBlocked;
+  final bool playerCrit;
+  final bool botCrit;
 
   bool get isPlayerAlive => playerHp > 0;
   bool get isBotAlive => botHp > 0;
@@ -47,6 +72,12 @@ class BattleState extends Equatable {
     int? botHp,
     int? turn,
     List<String>? log,
+    int? playerDealt,
+    int? botDealt,
+    bool? playerBlocked,
+    bool? botBlocked,
+    bool? playerCrit,
+    bool? botCrit,
   }) =>
       BattleState(
         playerHp: playerHp ?? this.playerHp,
@@ -59,16 +90,23 @@ class BattleState extends Equatable {
         botDefenseByZone: botDefenseByZone,
         playerAttack: playerAttack,
         botAttack: botAttack,
+        playerDealt: playerDealt ?? this.playerDealt,
+        botDealt: botDealt ?? this.botDealt,
+        playerBlocked: playerBlocked ?? this.playerBlocked,
+        botBlocked: botBlocked ?? this.botBlocked,
+        playerCrit: playerCrit ?? this.playerCrit,
+        botCrit: botCrit ?? this.botCrit,
       );
 
   @override
   List<Object?> get props => [
         playerHp, botHp, playerMaxHp, botMaxHp, turn, log,
         playerDefenseByZone, botDefenseByZone, playerAttack, botAttack,
+        playerDealt, botDealt, playerBlocked, botBlocked, playerCrit, botCrit,
       ];
 }
 
-class BattleOutcome {
+class BattleOutcome extends Equatable {
   const BattleOutcome({
     required this.playerWon,
     required this.xpGained,
@@ -78,4 +116,7 @@ class BattleOutcome {
   final bool playerWon;
   final int xpGained;
   final int turns;
+
+  @override
+  List<Object?> get props => [playerWon, xpGained, turns];
 }

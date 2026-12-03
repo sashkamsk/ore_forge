@@ -2,10 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'core/app/app_bloc.dart';
+import 'core/brand.dart';
 import 'core/content/content_loader.dart';
+import 'core/theme/forge_theme.dart';
 import 'data/db/app_database.dart';
 import 'data/db/save_repository.dart';
+import 'domain/models/forged_item.dart';
 import 'domain/models/game_content.dart';
+import 'domain/models/player_progress.dart';
 import 'features/home_shell.dart';
 
 void main() async {
@@ -24,7 +28,12 @@ void main() async {
   runApp(OreForgeApp(
     content: content,
     repository: repository,
-    initialProgress: restored,
+    initialProgress: restored ??
+        PlayerProgress.initial(
+          now: DateTime.now(),
+          rngSeed: 20261201,
+          staminaMax: content.config.staminaMax,
+        ),
     initialItems: items,
   ));
 }
@@ -34,21 +43,21 @@ class OreForgeApp extends StatelessWidget {
     super.key,
     required this.content,
     this.repository,
-    this.initialProgress,
+    required this.initialProgress,
     this.initialItems,
   });
 
   final GameContent content;
   final SaveRepository? repository;
-  final dynamic initialProgress;
-  final dynamic initialItems;
+  final PlayerProgress initialProgress;
+  final List<ForgedItem>? initialItems;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Ore Forge',
+      title: kAppName,
       debugShowCheckedModeBanner: false,
-      theme: ThemeData.dark(),
+      theme: ForgeTheme.dark(),
       home: MultiRepositoryProvider(
         providers: [
           RepositoryProvider.value(value: content),
@@ -59,17 +68,12 @@ class OreForgeApp extends StatelessWidget {
             content: content,
             repository: repository,
           )..add(AppLoaded(
-              progress: initialProgress ?? _defaultProgress(content),
+              progress: initialProgress,
               items: initialItems ?? const [],
             )),
           child: const HomeShell(),
         ),
       ),
     );
-  }
-
-  static dynamic _defaultProgress(GameContent content) {
-    // Импорт PlayerProgress здесь не нужен — передаём через AppLoaded
-    return null;
   }
 }

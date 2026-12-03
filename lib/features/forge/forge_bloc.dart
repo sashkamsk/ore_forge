@@ -4,6 +4,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../core/app/app_bloc.dart';
 import '../../data/db/save_repository.dart';
 import '../../domain/models/forged_item.dart';
 import '../../domain/models/game_content.dart';
@@ -12,7 +13,6 @@ import '../../domain/services/forging_engine.dart';
 
 abstract class ForgeEvent extends Equatable {
   const ForgeEvent();
-
   @override
   List<Object?> get props => [];
 }
@@ -47,6 +47,14 @@ class ImpurityShareChanged extends ForgeEvent {
 
 class ForgePressed extends ForgeEvent {
   const ForgePressed();
+}
+
+class ForgeSynced extends ForgeEvent {
+  const ForgeSynced({required this.progress, required this.items});
+  final PlayerProgress progress;
+  final List<ForgedItem> items;
+  @override
+  List<Object?> get props => [progress, items];
 }
 
 class ForgeState extends Equatable {
@@ -88,72 +96,61 @@ class ForgeState extends Equatable {
       );
 
   @override
-  List<Object?> get props => [
-        progress,
-        recipeId,
-        primaryOreId,
-        impurityOreId,
-        impurityShare,
-        items,
-        lastOutcome,
-      ];
+  List<Object?> get props =>
+      [progress, recipeId, primaryOreId, impurityOreId, impurityShare, items, lastOutcome];
 }
 
 class ForgeBloc extends Bloc<ForgeEvent, ForgeState> {
   ForgeBloc({
     required this.content,
     this.repository,
+    this.appBloc,
     PlayerProgress? initialProgress,
     int rngSeed = 20261201,
   })  : _engine = ForgingEngine(content: content, random: Random(rngSeed)),
-        super(
-          ForgeState(
-            progress: initialProgress ??
-                PlayerProgress.initial(
-                  now: DateTime.now(),
-                  rngSeed: rngSeed,
-                  staminaMax: content.config.staminaMax,
-                ),
-            recipeId: content.recipes.first.id,
-            primaryOreId: content.ores.first.id,
-            impurityShare: content.config.minImpurityShare,
-            items: const [],
-          ),
-        ) {
-    on<RecipeSelected>(
-        (e, emit) => emit(state.copyWith(recipeId: e.recipeId)));
-    on<PrimaryOreSelected>(
-        (e, emit) => emit(state.copyWith(primaryOreId: e.oreId)));
-    on<ImpuritySelected>(
-        (e, emit) => emit(state.copyWith(impurityOreId: e.oreId)));
-    on<ImpurityShareChanged>(
-        (e, emit) => emit(state.copyWith(impurityShare: e.share)));
+        super(ForgeState(
+          progress: initialProgress ??
+              PlayerProgress.initial(
+                now: DateTime.now(),
+                rngSeed: rngSeed,
+                staminaMax: content.config.staminaMax,
+              ),
+          recipeId: content.recipes.first.id,
+          primaryOreId: content.ores.first.id,
+          impurityShare: content.config.minImpurityShare,
+          items: const [],
+        )) {
+    on<RecipeSelected>((e, emit) => emit(state.copyWith(recipeId: e.recipeId)));
+    on<PrimaryOreSelected>((e, emit) => emit(state.copyWith(primaryOreId: e.oreId)));
+    on<ImpuritySelected>((e, emit) => emit(state.copyWith(impurityOreId: e.oreId)));
+    on<ImpurityShareChanged>((e, emit) => emit(state.copyWith(impurityShare: e.share)));
+    on<ForgeSynced>((e, emit) {
+      if (e.progress != state.progress || e.items != state.items) {
+        emit(state.copyWith(progress: e.progress, items: e.items));
+      }
+    });
     on<ForgePressed>(_onForge);
   }
 
   final GameContent content;
   final SaveRepository? repository;
+  final AppBloc? appBloc;
   final ForgingEngine _engine;
 
   GameConfig get _config => content.config;
 
-  double chanceFor(ForgeState s) {
-    final recipe = content.recipesById[s.recipeId]!;
-    final primary = content.oresById[s.primaryOreId]!;
-    return _engine.successChance(
-      recipe: recipe,
-      primary: primary,
-      forgingSkill: s.progress.forgingSkill,
-    );
-  }
+  double chanceFor(ForgeState s) => _engine.successChance(
+        recipe: content.recipesById[s.recipeId]!,
+        primary: content.oresById[s.primaryOreId]!,
+        forgingSkill: s.progress.forgingSkill,
+      );
 
   ({int primary, int impurity}) neededFor(ForgeState s) {
     final recipe = content.recipesById[s.recipeId]!;
     final imp = s.impurityOreId == null
         ? 0
         : (recipe.oreQty *
-                s.impurityShare
-                    .clamp(_config.minImpurityShare, _config.maxImpurityShare))
+                s.impurityShare.clamp(_config.minImpurityShare, _config.maxImpurityShare))
             .ceil();
     return (primary: recipe.oreQty - imp, impurity: imp);
   }
@@ -161,9 +158,8 @@ class ForgeBloc extends Bloc<ForgeEvent, ForgeState> {
   bool canForge(ForgeState s) {
     final n = neededFor(s);
     final havePrimary = s.progress.oreCounts[s.primaryOreId] ?? 0;
-    final haveImpurity = s.impurityOreId == null
-        ? 0
-        : (s.progress.oreCounts[s.impurityOreId!] ?? 0);
+    final haveImpurity =
+        s.impurityOreId == null ? 0 : (s.progress.oreCounts[s.impurityOreId!] ?? 0);
     return havePrimary >= n.primary && haveImpurity >= n.impurity;
   }
 
@@ -172,9 +168,8 @@ class ForgeBloc extends Bloc<ForgeEvent, ForgeState> {
 
     final recipe = content.recipesById[state.recipeId]!;
     final primary = content.oresById[state.primaryOreId]!;
-    final impurity = state.impurityOreId == null
-        ? null
-        : content.oresById[state.impurityOreId!];
+    final impurity =
+        state.impurityOreId == null ? null : content.oresById[state.impurityOreId!];
     final n = neededFor(state);
 
     final counts = Map<String, int>.from(state.progress.oreCounts);
@@ -220,10 +215,8 @@ class ForgeBloc extends Bloc<ForgeEvent, ForgeState> {
     }
 
     await repository?.save(progress);
-    emit(state.copyWith(
-      progress: progress,
-      items: items,
-      lastOutcome: outcome,
-    ));
+    emit(state.copyWith(progress: progress, items: items, lastOutcome: outcome));
+    appBloc?.add(AppProgressChanged(progress));
+    appBloc?.add(AppItemsChanged(items));
   }
 }

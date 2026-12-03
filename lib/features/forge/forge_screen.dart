@@ -15,13 +15,23 @@ class ForgeScreen extends StatelessWidget {
     final content = context.read<GameContent>();
     final appState = context.read<AppBloc>().state;
     final repository = context.read<SaveRepository>();
+    final appBloc = context.read<AppBloc>();
     return BlocProvider(
       create: (_) => ForgeBloc(
         content: content,
         repository: repository,
+        appBloc: appBloc,
         initialProgress: appState.progress,
       ),
-      child: const _ForgeView(),
+      child: BlocListener<AppBloc, AppState>(
+        listener: (context, app) {
+          final forge = context.read<ForgeBloc>();
+          if (app.progress != forge.state.progress || app.items != forge.state.items) {
+            forge.add(ForgeSynced(progress: app.progress, items: app.items));
+          }
+        },
+        child: const _ForgeView(),
+      ),
     );
   }
 }
@@ -57,9 +67,8 @@ class _ForgeView extends StatelessWidget {
                     ChoiceChip(
                       label: Text(r.name),
                       selected: r.id == state.recipeId,
-                      onSelected: (_) => context
-                          .read<ForgeBloc>()
-                          .add(RecipeSelected(r.id)),
+                      onSelected: (_) =>
+                          context.read<ForgeBloc>().add(RecipeSelected(r.id)),
                     ),
                 ],
               ),
@@ -70,13 +79,10 @@ class _ForgeView extends StatelessWidget {
                 children: [
                   for (final o in content.ores)
                     ChoiceChip(
-                      label: Text(
-                        '${o.name} ×${state.progress.oreCounts[o.id] ?? 0}',
-                      ),
+                      label: Text('${o.name} ×${state.progress.oreCounts[o.id] ?? 0}'),
                       selected: o.id == state.primaryOreId,
-                      onSelected: (_) => context
-                          .read<ForgeBloc>()
-                          .add(PrimaryOreSelected(o.id)),
+                      onSelected: (_) =>
+                          context.read<ForgeBloc>().add(PrimaryOreSelected(o.id)),
                     ),
                 ],
               ),
@@ -88,17 +94,15 @@ class _ForgeView extends StatelessWidget {
                   ChoiceChip(
                     label: const Text('нет'),
                     selected: state.impurityOreId == null,
-                    onSelected: (_) => context
-                        .read<ForgeBloc>()
-                        .add(const ImpuritySelected(null)),
+                    onSelected: (_) =>
+                        context.read<ForgeBloc>().add(const ImpuritySelected(null)),
                   ),
                   for (final o in content.ores)
                     ChoiceChip(
                       label: Text(o.name),
                       selected: o.id == state.impurityOreId,
-                      onSelected: (_) => context
-                          .read<ForgeBloc>()
-                          .add(ImpuritySelected(o.id)),
+                      onSelected: (_) =>
+                          context.read<ForgeBloc>().add(ImpuritySelected(o.id)),
                     ),
                 ],
               ),
@@ -111,17 +115,14 @@ class _ForgeView extends StatelessWidget {
                   max: cfg.maxImpurityShare,
                   divisions: 4,
                   label: '${(state.impurityShare * 100).round()}%',
-                  onChanged: (v) => context
-                      .read<ForgeBloc>()
-                      .add(ImpurityShareChanged(v)),
+                  onChanged: (v) =>
+                      context.read<ForgeBloc>().add(ImpurityShareChanged(v)),
                 ),
               ],
               const SizedBox(height: 8),
               Text('Шанс успеха: ${(chance * 100).round()}%'),
-              Text(
-                'Нужно: ${primary.name} ×${needed.primary}'
-                '${impurity == null ? '' : ' + ${impurity.name} ×${needed.impurity}'}',
-              ),
+              Text('Нужно: ${primary.name} ×${needed.primary}'
+                  '${impurity == null ? '' : ' + ${impurity.name} ×${needed.impurity}'}'),
               const SizedBox(height: 12),
               ElevatedButton(
                 onPressed: can
@@ -142,12 +143,10 @@ class _ForgeView extends StatelessWidget {
                     backgroundColor: Color(item.colorArgb),
                   ),
                   title: Text(content.recipesById[item.recipeId]!.name),
-                  subtitle: Text(
-                    content.oresById[item.primaryOreId]!.name +
-                        (item.impurityOreId == null
-                            ? ''
-                            : ' + ${content.oresById[item.impurityOreId!]!.name}'),
-                  ),
+                  subtitle: Text(content.oresById[item.primaryOreId]!.name +
+                      (item.impurityOreId == null
+                          ? ''
+                          : ' + ${content.oresById[item.impurityOreId!]!.name}')),
                 ),
             ],
           );

@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/app/app_bloc.dart';
+import '../../core/theme/forge_theme.dart';
 import '../../data/db/save_repository.dart';
+import '../../domain/models/battle.dart';
+import '../../domain/models/forged_item.dart';
 import '../../domain/models/game_content.dart';
 import 'character_bloc.dart';
 
@@ -14,14 +17,25 @@ class CharacterScreen extends StatelessWidget {
     final content = context.read<GameContent>();
     final appState = context.read<AppBloc>().state;
     final repository = context.read<SaveRepository>();
+    final appBloc = context.read<AppBloc>();
     return BlocProvider(
       create: (_) => CharacterBloc(
         content: content,
         repository: repository,
+        appBloc: appBloc,
         initialProgress: appState.progress,
         initialItems: appState.items,
       ),
-      child: const _CharacterView(),
+      child: BlocListener<AppBloc, AppState>(
+        listener: (context, app) {
+          final character = context.read<CharacterBloc>();
+          if (app.progress != character.state.progress ||
+              app.items != character.state.items) {
+            character.add(CharacterSynced(progress: app.progress, items: app.items));
+          }
+        },
+        child: const _CharacterView(),
+      ),
     );
   }
 }
@@ -47,66 +61,112 @@ class _CharacterView extends StatelessWidget {
           final content = bloc.content;
           final stats = state.stats;
           final equipped = state.equippedBySlot;
+          final unequipped =
+              state.items.where((i) => i.equippedSlot == null).toList();
 
-          return ListView(
-            padding: const EdgeInsets.all(12),
-            children: [
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Уровень ${state.progress.level}',
-                          style: Theme.of(context).textTheme.titleMedium),
-                      const SizedBox(height: 8),
-                      Text('Атака: ${stats.attack}'),
-                      Text('Защита: ${stats.defense.entries.map((e) => '${e.key}: ${e.value}').join(', ')}'),
-                    ],
+          return Scrollbar(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 28),
+              children: [
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            const Text('⛏', style: TextStyle(fontSize: 26)),
+                            const SizedBox(width: 10),
+                            Text('Уровень ${state.progress.level}',
+                                style: Theme.of(context).textTheme.titleMedium),
+                            const Spacer(),
+                            Text('опыт ${state.progress.xp}',
+                                style: Theme.of(context).textTheme.bodySmall),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            _StatChip(
+                              label: 'Атака',
+                              value: stats.attack,
+                              color: ForgePalette.molten,
+                            ),
+                            for (final zone in battleZones)
+                              if ((stats.defense[zone] ?? 0) > 0)
+                                _StatChip(
+                                  label: zoneLabels[zone]!,
+                                  value: stats.defense[zone]!,
+                                  color: ForgePalette.info,
+                                ),
+                            if (stats.defense.values.every((v) => v == 0))
+                              const _StatChip(
+                                label: 'Защита',
+                                value: 0,
+                                color: ForgePalette.textLow,
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              const Text('Экипировка', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-              const SizedBox(height: 8),
-              for (final slot in _slots)
-                _SlotTile(
-                  slotId: slot.$1,
-                  slotName: slot.$2,
-                  icon: slot.$3,
-                  item: equipped[slot.$1],
-                  content: content,
-                  onEquip: () => _showEquipModal(context, bloc, state, slot.$1),
-                  onUnequip: () => bloc.add(UnequipItem(slot.$1)),
-                ),
-              const SizedBox(height: 16),
-              Text('Инвентарь (${state.items.length})',
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-              if (state.items.isEmpty) const Text('Пусто'),
-              for (final item in state.items.where((i) => i.equippedSlot == null))
-                ListTile(
-                  dense: true,
-                  leading: CircleAvatar(radius: 10, backgroundColor: Color(item.colorArgb)),
-                  title: Text(content.recipesById[item.recipeId]?.name ?? '?'),
-                  subtitle: Text(content.oresById[item.primaryOreId]?.name ?? ''),
-                  trailing: IconButton(
-                    icon: const Icon(Icons.arrow_upward),
-                    onPressed: () {
-                      final recipe = content.recipesById[item.recipeId];
-                      if (recipe != null) {
-                        bloc.add(EquipItem(item.id, recipe.slot));
-                      }
-                    },
+                const SizedBox(height: 12),
+                Text('Экипировка', style: Theme.of(context).textTheme.titleSmall),
+                const SizedBox(height: 8),
+                for (final slot in _slots)
+                  _SlotTile(
+                    slotName: slot.$2,
+                    icon: slot.$3,
+                    item: equipped[slot.$1],
+                    content: content,
+                    onEquip: () => _showEquipModal(context, bloc, state, slot.$1),
+                    onUnequip: () => bloc.add(UnequipItem(slot.$1)),
                   ),
-                ),
-            ],
+                const SizedBox(height: 16),
+                Text('Инвентарь (${unequipped.length})',
+                    style: Theme.of(context).textTheme.titleSmall),
+                const SizedBox(height: 4),
+                if (unequipped.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 8),
+                    child: Text('Пусто — выкуй предметы в кузне.'),
+                  ),
+                for (final item in unequipped)
+                  Card(
+                    child: ListTile(
+                      leading: CircleAvatar(
+                        radius: 12,
+                        backgroundColor: Color(item.colorArgb),
+                      ),
+                      title: Text(content.recipesById[item.recipeId]?.name ?? '?'),
+                      subtitle: Text(content.oresById[item.primaryOreId]?.name ?? ''),
+                      trailing: IconButton(
+                        tooltip: 'Экипировать',
+                        icon: const Icon(Icons.arrow_upward,
+                            color: ForgePalette.ember),
+                        onPressed: () {
+                          final recipe = content.recipesById[item.recipeId];
+                          if (recipe != null) {
+                            bloc.add(EquipItem(item.id, recipe.slot));
+                          }
+                        },
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           );
         },
       ),
     );
   }
 
-  void _showEquipModal(BuildContext context, CharacterBloc bloc, CharacterState state, String slotId) {
+  void _showEquipModal(BuildContext context, CharacterBloc bloc, CharacterState state,
+      String slotId) {
     final content = bloc.content;
     final available = state.items.where((i) {
       final recipe = content.recipesById[i.recipeId];
@@ -115,19 +175,66 @@ class _CharacterView extends StatelessWidget {
 
     showModalBottomSheet(
       context: context,
-      builder: (ctx) => ListView(
-        children: [
-          const ListTile(title: Text('Выберите предмет')),
-          for (final item in available)
+      backgroundColor: ForgePalette.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+      ),
+      builder: (ctx) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.all(8),
+          children: [
             ListTile(
-              leading: CircleAvatar(radius: 10, backgroundColor: Color(item.colorArgb)),
-              title: Text(content.recipesById[item.recipeId]?.name ?? '?'),
-              onTap: () {
-                bloc.add(EquipItem(item.id, slotId));
-                Navigator.pop(ctx);
-              },
+              title: Text('Выберите предмет',
+                  style: Theme.of(context).textTheme.titleSmall),
             ),
-          if (available.isEmpty) const ListTile(title: Text('Нет доступных предметов')),
+            for (final item in available)
+              ListTile(
+                leading: CircleAvatar(
+                    radius: 12, backgroundColor: Color(item.colorArgb)),
+                title: Text(content.recipesById[item.recipeId]?.name ?? '?'),
+                subtitle: Text(content.oresById[item.primaryOreId]?.name ?? ''),
+                onTap: () {
+                  bloc.add(EquipItem(item.id, slotId));
+                  Navigator.pop(ctx);
+                },
+              ),
+            if (available.isEmpty)
+              const ListTile(title: Text('Нет доступных предметов')),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _StatChip extends StatelessWidget {
+  const _StatChip({
+    required this.label,
+    required this.value,
+    required this.color,
+  });
+
+  final String label;
+  final int value;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: ForgePalette.surfaceHigh,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: color.withOpacity(0.5)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(label, style: Theme.of(context).textTheme.labelMedium),
+          const SizedBox(width: 8),
+          Text('$value',
+              style: TextStyle(color: color, fontWeight: FontWeight.w800)),
         ],
       ),
     );
@@ -136,7 +243,6 @@ class _CharacterView extends StatelessWidget {
 
 class _SlotTile extends StatelessWidget {
   const _SlotTile({
-    required this.slotId,
     required this.slotName,
     required this.icon,
     required this.item,
@@ -145,10 +251,9 @@ class _SlotTile extends StatelessWidget {
     required this.onUnequip,
   });
 
-  final String slotId;
   final String slotName;
   final IconData icon;
-  final dynamic item;
+  final ForgedItem? item;
   final GameContent content;
   final VoidCallback onEquip;
   final VoidCallback onUnequip;
@@ -157,14 +262,24 @@ class _SlotTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: ListTile(
-        leading: Icon(icon),
+        leading: Icon(icon,
+            color: item != null ? ForgePalette.ember : ForgePalette.textLow),
         title: Text(slotName),
         subtitle: item != null
-            ? Text('${content.recipesById[item.recipeId]?.name} (${content.oresById[item.primaryOreId]?.name})')
+            ? Text('${content.recipesById[item!.recipeId]?.name} '
+                '(${content.oresById[item!.primaryOreId]?.name})')
             : const Text('Пусто'),
         trailing: item != null
-            ? IconButton(icon: const Icon(Icons.remove_circle_outline), onPressed: onUnequip)
-            : IconButton(icon: const Icon(Icons.add_circle_outline), onPressed: onEquip),
+            ? IconButton(
+                tooltip: 'Снять',
+                icon: const Icon(Icons.remove_circle_outline,
+                    color: ForgePalette.danger),
+                onPressed: onUnequip)
+            : IconButton(
+                tooltip: 'Экипировать',
+                icon: const Icon(Icons.add_circle_outline,
+                    color: ForgePalette.ember),
+                onPressed: onEquip),
       ),
     );
   }

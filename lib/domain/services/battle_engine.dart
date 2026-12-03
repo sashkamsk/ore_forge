@@ -7,8 +7,10 @@ class BattleEngine {
 
   final Random _random;
 
-  static const _zones = ['head', 'torso', 'arms', 'legs'];
-  static const _k = 10.0; // Коэффициент митигации
+  static const _k = 10.0;
+  static const _critChance = 0.15;
+  static const _critMult = 1.6;
+  static const _blockMult = 0.35;
 
   double mitig(int armor) => armor / (armor + _k);
 
@@ -16,70 +18,73 @@ class BattleEngine {
     required int attack,
     required int defense,
     required bool blocked,
+    bool crit = false,
   }) {
-    final base = attack * (blocked ? 0.3 : 1.0);
+    if (attack <= 0) return 0;
+    final base = attack * (blocked ? _blockMult : 1.0) * (crit ? _critMult : 1.0);
     final mitigated = base * (1 - mitig(defense));
-    return mitigated.round();
+    return max(1, mitigated.round());
   }
 
-  TurnAction botAction(BattleState state) {
-    // Простая эвристика: атакует случайную зону, блокирует ту, где меньше защиты
-    final attackZone = _zones[_random.nextInt(_zones.length)];
-    final blockZone = _zones.reduce((a, b) =>
-        (state.botDefenseByZone[a] ?? 0) < (state.botDefenseByZone[b] ?? 0) ? a : b);
+  TurnAction botAction(BattleState state, String? lastPlayerAttack) {
+    final attackZone = battleZones[_random.nextInt(battleZones.length)];
+    String blockZone;
+    if (lastPlayerAttack != null && _random.nextDouble() < 0.7) {
+      blockZone = lastPlayerAttack;
+    } else {
+      blockZone = battleZones[_random.nextInt(battleZones.length)];
+    }
     return TurnAction(attackZone: attackZone, blockZone: blockZone);
   }
 
   BattleState resolveTurn(BattleState state, TurnAction playerAction) {
-    final botAction = this.botAction(state);
+    final bot = botAction(state, playerAction.attackZone);
 
-    // Игрок атакует бота
-    final botBlock = botAction.blockZone == playerAction.attackZone;
-    final botDefense = state.botDefenseByZone[playerAction.attackZone] ?? 0;
+    final playerCrit = _random.nextDouble() < _critChance;
+    final botCrit = _random.nextDouble() < _critChance;
+
+    final botBlocked = bot.blockZone == playerAction.attackZone;
+    final playerBlocked = playerAction.blockZone == bot.attackZone;
+
     final dmgToBot = calcDamage(
       attack: state.playerAttack,
-      defense: botDefense,
-      blocked: botBlock,
+      defense: state.botDefenseByZone[playerAction.attackZone] ?? 0,
+      blocked: botBlocked,
+      crit: playerCrit,
     );
-
-    // Бот атакует игрока
-    final playerBlock = playerAction.blockZone == botAction.attackZone;
-    final playerDefense = state.playerDefenseByZone[botAction.attackZone] ?? 0;
     final dmgToPlayer = calcDamage(
       attack: state.botAttack,
-      defense: playerDefense,
-      blocked: playerBlock,
+      defense: state.playerDefenseByZone[bot.attackZone] ?? 0,
+      blocked: playerBlocked,
+      crit: botCrit,
     );
 
     final newPlayerHp = (state.playerHp - dmgToPlayer).clamp(0, state.playerMaxHp);
     final newBotHp = (state.botHp - dmgToBot).clamp(0, state.botMaxHp);
 
-    final logEntry = 'Ход ${state.turn + 1}: '
-        'Вы → ${playerAction.attackZone} (${botBlock ? 'блок' : '-$dmgToBot'}), '
-        'Бот → ${botAction.attackZone} (${playerBlock ? 'блок' : '-$dmgToPlayer'})';
+    String hit(int dmg, bool blocked, bool crit) {
+      if (dmg <= 0) return 'нет удара';
+      final parts = <String>['−$dmg'];
+      if (crit) parts.add('крит');
+      if (blocked) parts.add('блок');
+      return parts.join(', ');
+    }
+
+    final entry = 'Ход ${state.turn + 1}: '
+        'Вы → ${zoneLabels[playerAction.attackZone]} (${hit(dmgToBot, botBlocked, playerCrit)}) · '
+        'Бот → ${zoneLabels[bot.attackZone]} (${hit(dmgToPlayer, playerBlocked, botCrit)})';
 
     return state.copyWith(
       playerHp: newPlayerHp,
       botHp: newBotHp,
       turn: state.turn + 1,
-      log: [logEntry, ...state.log].take(20).toList(),
-    );
-  }
-
-  BattleOutcome resolveBattle({
-    required BattleState initialState,
-    required List<TurnAction> playerActions,
-  }) {
-    var state = initialState;
-    for (final action in playerActions) {
-      if (state.isFinished) break;
-      state = resolveTurn(state, action);
-    }
-    final won = state.isPlayerAlive && !state.isBotAlive;
-    return BattleOutcome(
-      playerWon: won,
-      xpGained: won ? 50 : 10,
-      turns: state.turn,
+      log: [entry, ...state.log].take(30).toList(),
+      playerDealt: dmgToBot,
+      botDealt: dmgToPlayer,
+      playerBlocked: botBlocked,
+      botBlocked: playerBlocked,
+      playerCrit: playerCrit,
+      botCrit: botCrit,
     );
   }
 }

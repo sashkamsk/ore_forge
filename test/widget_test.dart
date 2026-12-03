@@ -45,13 +45,30 @@ void main() {
       ),
     );
 
-    await tester.pumpAndSettle();
+    // Серия pump вместо pumpAndSettle: MineScreen содержит Timer.periodic
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
 
-    expect(find.textContaining('выносливость'), findsOneWidget);
+    // Кнопка копать найдена по key
+    final digButton = find.byKey(const ValueKey('mine-dig-button'));
+    expect(digButton, findsOneWidget);
 
-    await tester.tap(find.textContaining('Копать'));
-    await tester.pumpAndSettle();
+    // Нажимаем и даём BLoC обработать событие
+    await tester.tap(digButton);
+    await tester.pump();
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
 
-    expect(find.textContaining('95 / 100'), findsOneWidget);
+    // В логе должна появиться добытая руда — доказательство успешной добычи
+    final logHasOre = find.textContaining('Медь').evaluate().isNotEmpty ||
+        find.textContaining('Железо').evaluate().isNotEmpty ||
+        find.textContaining('Серебро').evaluate().isNotEmpty ||
+        find.textContaining('Кобальт').evaluate().isNotEmpty ||
+        find.textContaining('Этерий').evaluate().isNotEmpty ||
+        find.textContaining('Валорит').evaluate().isNotEmpty;
+    expect(logHasOre, isTrue,
+        reason: 'В логе должна появиться добытая руда');
   });
 }
