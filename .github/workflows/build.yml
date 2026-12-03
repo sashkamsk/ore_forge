@@ -62,14 +62,17 @@ jobs:
 
       - name: Decode keystore
         if: startsWith(github.ref, 'refs/tags/')
-        run: echo "${{ secrets.RELEASE_KEYSTORE }}" | base64 -d > android/app/release-key.jks
+        run: |
+          echo "${{ secrets.RELEASE_KEYSTORE }}" | tr -d '\r\n\t ' | base64 -d > android/app/release-key.jks
+          test -s android/app/release-key.jks
+          ls -l android/app/release-key.jks
 
       - name: Create key.properties
         if: startsWith(github.ref, 'refs/tags/')
         run: |
           echo "storePassword=${{ secrets.RELEASE_KEYSTORE_PASSWORD }}" > android/key.properties
           echo "keyPassword=${{ secrets.RELEASE_KEY_PASSWORD }}" >> android/key.properties
-          echo "keyAlias=ore-forge" >> android/key.properties
+          echo "keyAlias=upload" >> android/key.properties
           echo "storeFile=release-key.jks" >> android/key.properties
 
       - name: Build release APK
