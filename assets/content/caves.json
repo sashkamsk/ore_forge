@@ -3,12 +3,12 @@
    "drops":[{"ore":"copper","weight":80},{"ore":"iron","weight":20}]},
   {"id":"cave_02","name":"Заброшенный рудник","unlockLevel":5,"staminaCost":6,"skillXp":5,
    "drops":[{"ore":"copper","weight":50},{"ore":"iron","weight":40},{"ore":"silver","weight":10}]},
-  {"id":"cave_03","name":"Глубокий разлом","unlockLevel":12,"staminaCost":8,"skillXp":8,
-   "drops":[{"ore":"iron","weight":45},{"ore":"silver","weight":35},{"ore":"cobalt","weight":18},{"ore":"etherium","weight":2}]},
-  {"id":"cave_04","name":"Жерло валорита","unlockLevel":25,"staminaCost":10,"skillXp":14,
-   "drops":[{"ore":"silver","weight":25},{"ore":"cobalt","weight":40},{"ore":"etherium","weight":28},{"ore":"valorite","weight":7}]},
   {"id":"cave_05","name":"Пещера теней","unlockLevel":8,"staminaCost":7,"skillXp":6,
    "drops":[{"ore":"iron","weight":60},{"ore":"silver","weight":30},{"ore":"cobalt","weight":10}]},
+  {"id":"cave_03","name":"Глубокий разлом","unlockLevel":12,"staminaCost":8,"skillXp":8,
+   "drops":[{"ore":"iron","weight":45},{"ore":"silver","weight":35},{"ore":"cobalt","weight":18},{"ore":"etherium","weight":2}]},
   {"id":"cave_06","name":"Кристальный грот","unlockLevel":18,"staminaCost":9,"skillXp":10,
-   "drops":[{"ore":"silver","weight":40},{"ore":"cobalt","weight":35},{"ore":"etherium","weight":20},{"ore":"valorite","weight":5}]}
+   "drops":[{"ore":"silver","weight":40},{"ore":"cobalt","weight":35},{"ore":"etherium","weight":20},{"ore":"valorite","weight":5}]},
+  {"id":"cave_04","name":"Жерло валорита","unlockLevel":25,"staminaCost":10,"skillXp":14,
+   "drops":[{"ore":"silver","weight":25},{"ore":"cobalt","weight":40},{"ore":"etherium","weight":28},{"ore":"valorite","weight":7}]}
 ]
