@@ -8,6 +8,7 @@ import '../../core/theme/forge_theme.dart';
 import '../../data/db/save_repository.dart';
 import '../../data/net/duel_client.dart';
 import '../../domain/models/battle.dart';
+import '../../domain/models/game_content.dart';
 import 'duel_bloc.dart';
 
 class DuelScreen extends StatelessWidget {
@@ -60,6 +61,7 @@ class _DuelViewState extends State<_DuelView> {
 
   @override
   Widget build(BuildContext context) {
+    final content = context.read<GameContent>();
     return Scaffold(
       appBar: AppBar(title: const Text('Дуэли')),
       body: BlocBuilder<DuelBloc, DuelUiState>(
@@ -67,10 +69,18 @@ class _DuelViewState extends State<_DuelView> {
           final duel = state.duel;
           if (duel == null) return const _CreateCard();
 
+          final arena =
+              content.arenasById[state.arenaId] ?? Arena.fallback;
+
           return Scrollbar(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 28),
               children: [
+                Text(
+                  '${arena.name} · сила соперника ×${arena.difficulty.toStringAsFixed(2)}',
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                const SizedBox(height: 12),
                 Row(
                   children: [
                     Expanded(
@@ -166,8 +176,8 @@ class _DuelViewState extends State<_DuelView> {
                           const SizedBox(height: 6),
                           Text(
                             duel.playerWon == true
-                                ? 'Награда: +80 опыта'
-                                : 'Утешение: +15 опыта',
+                                ? 'Награда: +${DuelBloc.xpFor(arena, true)} опыта'
+                                : 'Утешение: +${DuelBloc.xpFor(arena, false)} опыта',
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
                           const SizedBox(height: 12),
@@ -205,46 +215,85 @@ class _CreateCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<AppBloc, AppState>(
-      builder: (context, app) {
-        final stats = app.stats;
-        return Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text('🏟', style: TextStyle(fontSize: 56)),
-                const SizedBox(height: 12),
-                Text('Асинхронные дуэли',
-                    style: Theme.of(context).textTheme.headlineSmall),
-                const SizedBox(height: 8),
-                Text(
-                  'На ход даётся 20 секунд. Не успел — сервер применит авто-ход. '
-                  'Победа даёт 80 опыта.',
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyMedium,
+    final content = context.read<GameContent>();
+    return BlocBuilder<DuelBloc, DuelUiState>(
+      builder: (context, duelState) {
+        final arenas = content.effectiveArenas;
+        final selected =
+            content.arenasById[duelState.arenaId] ?? Arena.fallback;
+        return BlocBuilder<AppBloc, AppState>(
+          builder: (context, app) {
+            final stats = app.stats;
+            final level = app.progress.level;
+            return Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text('🏟', style: TextStyle(fontSize: 56)),
+                    const SizedBox(height: 12),
+                    Text('Асинхронные дуэли',
+                        style: Theme.of(context).textTheme.headlineSmall),
+                    const SizedBox(height: 8),
+                    Text(
+                      'На ход даётся 20 секунд. Не успел — сервер применит авто-ход.',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                    const SizedBox(height: 16),
+                    Text('Круг', style: Theme.of(context).textTheme.titleSmall),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      alignment: WrapAlignment.center,
+                      children: [
+                        for (final arena in arenas)
+                          ChoiceChip(
+                            label: Text(level >= arena.unlockLevel
+                                ? arena.name
+                                : '${arena.name} · ур. ${arena.unlockLevel}'),
+                            selected: arena.id == selected.id,
+                            onSelected: level >= arena.unlockLevel
+                                ? (_) => context
+                                    .read<DuelBloc>()
+                                    .add(DuelCircleSelected(arena.id))
+                                : null,
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Сила соперника ×${selected.difficulty.toStringAsFixed(2)}'
+                      ' · победа +${DuelBloc.xpFor(selected, true)} опыта',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 8),
+                    Text('Атака ${stats.attack}',
+                        style: Theme.of(context).textTheme.bodySmall),
+                    const SizedBox(height: 20),
+                    FilledButton.icon(
+                      onPressed: stats.attack > 0
+                          ? () => context
+                              .read<DuelBloc>()
+                              .add(const DuelCreateRequested())
+                          : null,
+                      icon: const Icon(Icons.sports_kabaddi),
+                      label: const Text('Найти соперника'),
+                    ),
+                    if (stats.attack == 0)
+                      const Padding(
+                        padding: EdgeInsets.only(top: 10),
+                        child: Text('Сначала выкуй и надень оружие.',
+                            style: TextStyle(color: ForgePalette.warning)),
+                      ),
+                  ],
                 ),
-                const SizedBox(height: 8),
-                Text('Атака ${stats.attack}',
-                    style: Theme.of(context).textTheme.bodySmall),
-                const SizedBox(height: 20),
-                FilledButton.icon(
-                  onPressed: stats.attack > 0
-                      ? () => context.read<DuelBloc>().add(const DuelCreateRequested())
-                      : null,
-                  icon: const Icon(Icons.sports_kabaddi),
-                  label: const Text('Найти соперника'),
-                ),
-                if (stats.attack == 0)
-                  const Padding(
-                    padding: EdgeInsets.only(top: 10),
-                    child: Text('Сначала выкуй и надень оружие.',
-                        style: TextStyle(color: ForgePalette.warning)),
-                  ),
-              ],
-            ),
-          ),
+              ),
+            );
+          },
         );
       },
     );
