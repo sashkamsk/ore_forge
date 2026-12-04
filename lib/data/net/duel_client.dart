@@ -1,49 +1,73 @@
-import '../../domain/models/battle.dart';
 import '../../domain/models/duel.dart';
-import '../../domain/services/duel_server.dart';
+import 'duel_server.dart';
 
 abstract class DuelClient {
   Future<DuelState> create({
     required int playerAttack,
     required Map<String, int> playerDefense,
     required int seed,
-    int level = 1,
+    required int nowMillis,
+    double difficulty = 1.0,
   });
 
-  Future<DuelState> submit(String duelId, TurnAction action);
+  Future<DuelState> submit({
+    required String duelId,
+    required String playerAttackZone,
+    required String playerBlockZone,
+    required int nowMillis,
+  });
 
-  Future<DuelState> get(String duelId);
+  Future<DuelState> getState({
+    required String duelId,
+    required int nowMillis,
+  });
 }
 
 class LocalDuelClient implements DuelClient {
-  LocalDuelClient({DuelServer? server, DateTime Function()? clock})
-      : _server = server ?? DuelServer(),
-        _clock = clock ?? DateTime.now;
-
   final DuelServer _server;
-  final DateTime Function() _clock;
 
-  int get _now => _clock().millisecondsSinceEpoch;
+  LocalDuelClient({DuelServer? server}) : _server = server ?? DuelServer();
 
   @override
   Future<DuelState> create({
     required int playerAttack,
     required Map<String, int> playerDefense,
     required int seed,
-    int level = 1,
-  }) async =>
-      _server.createDuel(
-        playerAttack: playerAttack,
-        playerDefense: playerDefense,
-        seed: seed,
-        nowMillis: _now,
-        level: level,
-      );
+    required int nowMillis,
+    double difficulty = 1.0,
+  }) {
+    return _server.createDuel(
+      playerAttack: playerAttack,
+      playerDefense: playerDefense,
+      seed: seed,
+      nowMillis: nowMillis,
+      difficulty: difficulty,
+    );
+  }
 
   @override
-  Future<DuelState> submit(String duelId, TurnAction action) async =>
-      _server.submitTurn(duelId, action, _now);
+  Future<DuelState> submit({
+    required String duelId,
+    required String playerAttackZone,
+    required String playerBlockZone,
+    required int nowMillis,
+  }) {
+    return _server.submitTurn(
+      duelId: duelId,
+      playerAttackZone: playerAttackZone,
+      playerBlockZone: playerBlockZone,
+      nowMillis: nowMillis,
+    );
+  }
 
   @override
-  Future<DuelState> get(String duelId) async => _server.getState(duelId, _now);
+  Future<DuelState> getState({
+    required String duelId,
+    required int nowMillis,
+  }) {
+    return _server.getDuelState(
+      duelId: duelId,
+      nowMillis: nowMillis,
+    );
+  }
 }

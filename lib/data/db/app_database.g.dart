@@ -12,81 +12,129 @@ class $PlayerTableTable extends PlayerTable
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
-      'id', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: false);
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _levelMeta = const VerificationMeta('level');
   @override
   late final GeneratedColumn<int> level = GeneratedColumn<int>(
-      'level', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
+    'level',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _xpMeta = const VerificationMeta('xp');
   @override
   late final GeneratedColumn<int> xp = GeneratedColumn<int>(
-      'xp', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
-  static const VerificationMeta _miningSkillMeta =
-      const VerificationMeta('miningSkill');
+    'xp',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _miningSkillMeta = const VerificationMeta(
+    'miningSkill',
+  );
   @override
   late final GeneratedColumn<int> miningSkill = GeneratedColumn<int>(
-      'mining_skill', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
-  static const VerificationMeta _forgingSkillMeta =
-      const VerificationMeta('forgingSkill');
+    'mining_skill',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _forgingSkillMeta = const VerificationMeta(
+    'forgingSkill',
+  );
   @override
   late final GeneratedColumn<int> forgingSkill = GeneratedColumn<int>(
-      'forging_skill', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
-  static const VerificationMeta _staminaMeta =
-      const VerificationMeta('stamina');
+    'forging_skill',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _staminaMeta = const VerificationMeta(
+    'stamina',
+  );
   @override
   late final GeneratedColumn<int> stamina = GeneratedColumn<int>(
-      'stamina', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
+    'stamina',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _staminaUpdatedAtMillisMeta =
       const VerificationMeta('staminaUpdatedAtMillis');
   @override
   late final GeneratedColumn<int> staminaUpdatedAtMillis = GeneratedColumn<int>(
-      'stamina_updated_at_millis', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
-  static const VerificationMeta _pityCounterMeta =
-      const VerificationMeta('pityCounter');
+    'stamina_updated_at_millis',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _pityCounterMeta = const VerificationMeta(
+    'pityCounter',
+  );
   @override
   late final GeneratedColumn<int> pityCounter = GeneratedColumn<int>(
-      'pity_counter', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
-  static const VerificationMeta _rngSeedMeta =
-      const VerificationMeta('rngSeed');
+    'pity_counter',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rngSeedMeta = const VerificationMeta(
+    'rngSeed',
+  );
   @override
   late final GeneratedColumn<int> rngSeed = GeneratedColumn<int>(
-      'rng_seed', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
-  static const VerificationMeta _rngCounterMeta =
-      const VerificationMeta('rngCounter');
+    'rng_seed',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rngCounterMeta = const VerificationMeta(
+    'rngCounter',
+  );
   @override
   late final GeneratedColumn<int> rngCounter = GeneratedColumn<int>(
-      'rng_counter', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
+    'rng_counter',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
   @override
   List<GeneratedColumn> get $columns => [
-        id,
-        level,
-        xp,
-        miningSkill,
-        forgingSkill,
-        stamina,
-        staminaUpdatedAtMillis,
-        pityCounter,
-        rngSeed,
-        rngCounter
-      ];
+    id,
+    level,
+    xp,
+    miningSkill,
+    forgingSkill,
+    stamina,
+    staminaUpdatedAtMillis,
+    pityCounter,
+    rngSeed,
+    rngCounter,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'player_table';
   @override
-  VerificationContext validateIntegrity(Insertable<PlayerRow> instance,
-      {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<PlayerRow> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
@@ -94,7 +142,9 @@ class $PlayerTableTable extends PlayerTable
     }
     if (data.containsKey('level')) {
       context.handle(
-          _levelMeta, level.isAcceptableOrUnknown(data['level']!, _levelMeta));
+        _levelMeta,
+        level.isAcceptableOrUnknown(data['level']!, _levelMeta),
+      );
     } else if (isInserting) {
       context.missing(_levelMeta);
     }
@@ -105,53 +155,69 @@ class $PlayerTableTable extends PlayerTable
     }
     if (data.containsKey('mining_skill')) {
       context.handle(
+        _miningSkillMeta,
+        miningSkill.isAcceptableOrUnknown(
+          data['mining_skill']!,
           _miningSkillMeta,
-          miningSkill.isAcceptableOrUnknown(
-              data['mining_skill']!, _miningSkillMeta));
+        ),
+      );
     } else if (isInserting) {
       context.missing(_miningSkillMeta);
     }
     if (data.containsKey('forging_skill')) {
       context.handle(
+        _forgingSkillMeta,
+        forgingSkill.isAcceptableOrUnknown(
+          data['forging_skill']!,
           _forgingSkillMeta,
-          forgingSkill.isAcceptableOrUnknown(
-              data['forging_skill']!, _forgingSkillMeta));
+        ),
+      );
     } else if (isInserting) {
       context.missing(_forgingSkillMeta);
     }
     if (data.containsKey('stamina')) {
-      context.handle(_staminaMeta,
-          stamina.isAcceptableOrUnknown(data['stamina']!, _staminaMeta));
+      context.handle(
+        _staminaMeta,
+        stamina.isAcceptableOrUnknown(data['stamina']!, _staminaMeta),
+      );
     } else if (isInserting) {
       context.missing(_staminaMeta);
     }
     if (data.containsKey('stamina_updated_at_millis')) {
       context.handle(
+        _staminaUpdatedAtMillisMeta,
+        staminaUpdatedAtMillis.isAcceptableOrUnknown(
+          data['stamina_updated_at_millis']!,
           _staminaUpdatedAtMillisMeta,
-          staminaUpdatedAtMillis.isAcceptableOrUnknown(
-              data['stamina_updated_at_millis']!, _staminaUpdatedAtMillisMeta));
+        ),
+      );
     } else if (isInserting) {
       context.missing(_staminaUpdatedAtMillisMeta);
     }
     if (data.containsKey('pity_counter')) {
       context.handle(
+        _pityCounterMeta,
+        pityCounter.isAcceptableOrUnknown(
+          data['pity_counter']!,
           _pityCounterMeta,
-          pityCounter.isAcceptableOrUnknown(
-              data['pity_counter']!, _pityCounterMeta));
+        ),
+      );
     } else if (isInserting) {
       context.missing(_pityCounterMeta);
     }
     if (data.containsKey('rng_seed')) {
-      context.handle(_rngSeedMeta,
-          rngSeed.isAcceptableOrUnknown(data['rng_seed']!, _rngSeedMeta));
+      context.handle(
+        _rngSeedMeta,
+        rngSeed.isAcceptableOrUnknown(data['rng_seed']!, _rngSeedMeta),
+      );
     } else if (isInserting) {
       context.missing(_rngSeedMeta);
     }
     if (data.containsKey('rng_counter')) {
       context.handle(
-          _rngCounterMeta,
-          rngCounter.isAcceptableOrUnknown(
-              data['rng_counter']!, _rngCounterMeta));
+        _rngCounterMeta,
+        rngCounter.isAcceptableOrUnknown(data['rng_counter']!, _rngCounterMeta),
+      );
     } else if (isInserting) {
       context.missing(_rngCounterMeta);
     }
@@ -164,27 +230,46 @@ class $PlayerTableTable extends PlayerTable
   PlayerRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return PlayerRow(
-      id: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
-      level: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}level'])!,
-      xp: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}xp'])!,
-      miningSkill: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}mining_skill'])!,
-      forgingSkill: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}forging_skill'])!,
-      stamina: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}stamina'])!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      level: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}level'],
+      )!,
+      xp: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}xp'],
+      )!,
+      miningSkill: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}mining_skill'],
+      )!,
+      forgingSkill: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}forging_skill'],
+      )!,
+      stamina: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}stamina'],
+      )!,
       staminaUpdatedAtMillis: attachedDatabase.typeMapping.read(
-          DriftSqlType.int,
-          data['${effectivePrefix}stamina_updated_at_millis'])!,
-      pityCounter: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}pity_counter'])!,
-      rngSeed: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}rng_seed'])!,
-      rngCounter: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}rng_counter'])!,
+        DriftSqlType.int,
+        data['${effectivePrefix}stamina_updated_at_millis'],
+      )!,
+      pityCounter: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}pity_counter'],
+      )!,
+      rngSeed: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rng_seed'],
+      )!,
+      rngCounter: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rng_counter'],
+      )!,
     );
   }
 
@@ -205,17 +290,18 @@ class PlayerRow extends DataClass implements Insertable<PlayerRow> {
   final int pityCounter;
   final int rngSeed;
   final int rngCounter;
-  const PlayerRow(
-      {required this.id,
-      required this.level,
-      required this.xp,
-      required this.miningSkill,
-      required this.forgingSkill,
-      required this.stamina,
-      required this.staminaUpdatedAtMillis,
-      required this.pityCounter,
-      required this.rngSeed,
-      required this.rngCounter});
+  const PlayerRow({
+    required this.id,
+    required this.level,
+    required this.xp,
+    required this.miningSkill,
+    required this.forgingSkill,
+    required this.stamina,
+    required this.staminaUpdatedAtMillis,
+    required this.pityCounter,
+    required this.rngSeed,
+    required this.rngCounter,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -247,8 +333,10 @@ class PlayerRow extends DataClass implements Insertable<PlayerRow> {
     );
   }
 
-  factory PlayerRow.fromJson(Map<String, dynamic> json,
-      {ValueSerializer? serializer}) {
+  factory PlayerRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return PlayerRow(
       id: serializer.fromJson<int>(json['id']),
@@ -257,8 +345,9 @@ class PlayerRow extends DataClass implements Insertable<PlayerRow> {
       miningSkill: serializer.fromJson<int>(json['miningSkill']),
       forgingSkill: serializer.fromJson<int>(json['forgingSkill']),
       stamina: serializer.fromJson<int>(json['stamina']),
-      staminaUpdatedAtMillis:
-          serializer.fromJson<int>(json['staminaUpdatedAtMillis']),
+      staminaUpdatedAtMillis: serializer.fromJson<int>(
+        json['staminaUpdatedAtMillis'],
+      ),
       pityCounter: serializer.fromJson<int>(json['pityCounter']),
       rngSeed: serializer.fromJson<int>(json['rngSeed']),
       rngCounter: serializer.fromJson<int>(json['rngCounter']),
@@ -281,37 +370,38 @@ class PlayerRow extends DataClass implements Insertable<PlayerRow> {
     };
   }
 
-  PlayerRow copyWith(
-          {int? id,
-          int? level,
-          int? xp,
-          int? miningSkill,
-          int? forgingSkill,
-          int? stamina,
-          int? staminaUpdatedAtMillis,
-          int? pityCounter,
-          int? rngSeed,
-          int? rngCounter}) =>
-      PlayerRow(
-        id: id ?? this.id,
-        level: level ?? this.level,
-        xp: xp ?? this.xp,
-        miningSkill: miningSkill ?? this.miningSkill,
-        forgingSkill: forgingSkill ?? this.forgingSkill,
-        stamina: stamina ?? this.stamina,
-        staminaUpdatedAtMillis:
-            staminaUpdatedAtMillis ?? this.staminaUpdatedAtMillis,
-        pityCounter: pityCounter ?? this.pityCounter,
-        rngSeed: rngSeed ?? this.rngSeed,
-        rngCounter: rngCounter ?? this.rngCounter,
-      );
+  PlayerRow copyWith({
+    int? id,
+    int? level,
+    int? xp,
+    int? miningSkill,
+    int? forgingSkill,
+    int? stamina,
+    int? staminaUpdatedAtMillis,
+    int? pityCounter,
+    int? rngSeed,
+    int? rngCounter,
+  }) => PlayerRow(
+    id: id ?? this.id,
+    level: level ?? this.level,
+    xp: xp ?? this.xp,
+    miningSkill: miningSkill ?? this.miningSkill,
+    forgingSkill: forgingSkill ?? this.forgingSkill,
+    stamina: stamina ?? this.stamina,
+    staminaUpdatedAtMillis:
+        staminaUpdatedAtMillis ?? this.staminaUpdatedAtMillis,
+    pityCounter: pityCounter ?? this.pityCounter,
+    rngSeed: rngSeed ?? this.rngSeed,
+    rngCounter: rngCounter ?? this.rngCounter,
+  );
   PlayerRow copyWithCompanion(PlayerTableCompanion data) {
     return PlayerRow(
       id: data.id.present ? data.id.value : this.id,
       level: data.level.present ? data.level.value : this.level,
       xp: data.xp.present ? data.xp.value : this.xp,
-      miningSkill:
-          data.miningSkill.present ? data.miningSkill.value : this.miningSkill,
+      miningSkill: data.miningSkill.present
+          ? data.miningSkill.value
+          : this.miningSkill,
       forgingSkill: data.forgingSkill.present
           ? data.forgingSkill.value
           : this.forgingSkill,
@@ -319,11 +409,13 @@ class PlayerRow extends DataClass implements Insertable<PlayerRow> {
       staminaUpdatedAtMillis: data.staminaUpdatedAtMillis.present
           ? data.staminaUpdatedAtMillis.value
           : this.staminaUpdatedAtMillis,
-      pityCounter:
-          data.pityCounter.present ? data.pityCounter.value : this.pityCounter,
+      pityCounter: data.pityCounter.present
+          ? data.pityCounter.value
+          : this.pityCounter,
       rngSeed: data.rngSeed.present ? data.rngSeed.value : this.rngSeed,
-      rngCounter:
-          data.rngCounter.present ? data.rngCounter.value : this.rngCounter,
+      rngCounter: data.rngCounter.present
+          ? data.rngCounter.value
+          : this.rngCounter,
     );
   }
 
@@ -345,8 +437,18 @@ class PlayerRow extends DataClass implements Insertable<PlayerRow> {
   }
 
   @override
-  int get hashCode => Object.hash(id, level, xp, miningSkill, forgingSkill,
-      stamina, staminaUpdatedAtMillis, pityCounter, rngSeed, rngCounter);
+  int get hashCode => Object.hash(
+    id,
+    level,
+    xp,
+    miningSkill,
+    forgingSkill,
+    stamina,
+    staminaUpdatedAtMillis,
+    pityCounter,
+    rngSeed,
+    rngCounter,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -397,15 +499,15 @@ class PlayerTableCompanion extends UpdateCompanion<PlayerRow> {
     required int pityCounter,
     required int rngSeed,
     required int rngCounter,
-  })  : level = Value(level),
-        xp = Value(xp),
-        miningSkill = Value(miningSkill),
-        forgingSkill = Value(forgingSkill),
-        stamina = Value(stamina),
-        staminaUpdatedAtMillis = Value(staminaUpdatedAtMillis),
-        pityCounter = Value(pityCounter),
-        rngSeed = Value(rngSeed),
-        rngCounter = Value(rngCounter);
+  }) : level = Value(level),
+       xp = Value(xp),
+       miningSkill = Value(miningSkill),
+       forgingSkill = Value(forgingSkill),
+       stamina = Value(stamina),
+       staminaUpdatedAtMillis = Value(staminaUpdatedAtMillis),
+       pityCounter = Value(pityCounter),
+       rngSeed = Value(rngSeed),
+       rngCounter = Value(rngCounter);
   static Insertable<PlayerRow> custom({
     Expression<int>? id,
     Expression<int>? level,
@@ -433,17 +535,18 @@ class PlayerTableCompanion extends UpdateCompanion<PlayerRow> {
     });
   }
 
-  PlayerTableCompanion copyWith(
-      {Value<int>? id,
-      Value<int>? level,
-      Value<int>? xp,
-      Value<int>? miningSkill,
-      Value<int>? forgingSkill,
-      Value<int>? stamina,
-      Value<int>? staminaUpdatedAtMillis,
-      Value<int>? pityCounter,
-      Value<int>? rngSeed,
-      Value<int>? rngCounter}) {
+  PlayerTableCompanion copyWith({
+    Value<int>? id,
+    Value<int>? level,
+    Value<int>? xp,
+    Value<int>? miningSkill,
+    Value<int>? forgingSkill,
+    Value<int>? stamina,
+    Value<int>? staminaUpdatedAtMillis,
+    Value<int>? pityCounter,
+    Value<int>? rngSeed,
+    Value<int>? rngCounter,
+  }) {
     return PlayerTableCompanion(
       id: id ?? this.id,
       level: level ?? this.level,
@@ -481,8 +584,9 @@ class PlayerTableCompanion extends UpdateCompanion<PlayerRow> {
       map['stamina'] = Variable<int>(stamina.value);
     }
     if (staminaUpdatedAtMillis.present) {
-      map['stamina_updated_at_millis'] =
-          Variable<int>(staminaUpdatedAtMillis.value);
+      map['stamina_updated_at_millis'] = Variable<int>(
+        staminaUpdatedAtMillis.value,
+      );
     }
     if (pityCounter.present) {
       map['pity_counter'] = Variable<int>(pityCounter.value);
@@ -523,13 +627,21 @@ class $OreStackTableTable extends OreStackTable
   static const VerificationMeta _oreIdMeta = const VerificationMeta('oreId');
   @override
   late final GeneratedColumn<String> oreId = GeneratedColumn<String>(
-      'ore_id', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
+    'ore_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _qtyMeta = const VerificationMeta('qty');
   @override
   late final GeneratedColumn<int> qty = GeneratedColumn<int>(
-      'qty', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
+    'qty',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
   @override
   List<GeneratedColumn> get $columns => [oreId, qty];
   @override
@@ -538,19 +650,25 @@ class $OreStackTableTable extends OreStackTable
   String get actualTableName => $name;
   static const String $name = 'ore_stack_table';
   @override
-  VerificationContext validateIntegrity(Insertable<OreStackRow> instance,
-      {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<OreStackRow> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('ore_id')) {
       context.handle(
-          _oreIdMeta, oreId.isAcceptableOrUnknown(data['ore_id']!, _oreIdMeta));
+        _oreIdMeta,
+        oreId.isAcceptableOrUnknown(data['ore_id']!, _oreIdMeta),
+      );
     } else if (isInserting) {
       context.missing(_oreIdMeta);
     }
     if (data.containsKey('qty')) {
       context.handle(
-          _qtyMeta, qty.isAcceptableOrUnknown(data['qty']!, _qtyMeta));
+        _qtyMeta,
+        qty.isAcceptableOrUnknown(data['qty']!, _qtyMeta),
+      );
     } else if (isInserting) {
       context.missing(_qtyMeta);
     }
@@ -563,10 +681,14 @@ class $OreStackTableTable extends OreStackTable
   OreStackRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return OreStackRow(
-      oreId: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}ore_id'])!,
-      qty: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}qty'])!,
+      oreId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ore_id'],
+      )!,
+      qty: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}qty'],
+      )!,
     );
   }
 
@@ -589,14 +711,13 @@ class OreStackRow extends DataClass implements Insertable<OreStackRow> {
   }
 
   OreStackTableCompanion toCompanion(bool nullToAbsent) {
-    return OreStackTableCompanion(
-      oreId: Value(oreId),
-      qty: Value(qty),
-    );
+    return OreStackTableCompanion(oreId: Value(oreId), qty: Value(qty));
   }
 
-  factory OreStackRow.fromJson(Map<String, dynamic> json,
-      {ValueSerializer? serializer}) {
+  factory OreStackRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return OreStackRow(
       oreId: serializer.fromJson<String>(json['oreId']),
@@ -612,10 +733,8 @@ class OreStackRow extends DataClass implements Insertable<OreStackRow> {
     };
   }
 
-  OreStackRow copyWith({String? oreId, int? qty}) => OreStackRow(
-        oreId: oreId ?? this.oreId,
-        qty: qty ?? this.qty,
-      );
+  OreStackRow copyWith({String? oreId, int? qty}) =>
+      OreStackRow(oreId: oreId ?? this.oreId, qty: qty ?? this.qty);
   OreStackRow copyWithCompanion(OreStackTableCompanion data) {
     return OreStackRow(
       oreId: data.oreId.present ? data.oreId.value : this.oreId,
@@ -655,8 +774,8 @@ class OreStackTableCompanion extends UpdateCompanion<OreStackRow> {
     required String oreId,
     required int qty,
     this.rowid = const Value.absent(),
-  })  : oreId = Value(oreId),
-        qty = Value(qty);
+  }) : oreId = Value(oreId),
+       qty = Value(qty);
   static Insertable<OreStackRow> custom({
     Expression<String>? oreId,
     Expression<int>? qty,
@@ -669,8 +788,11 @@ class OreStackTableCompanion extends UpdateCompanion<OreStackRow> {
     });
   }
 
-  OreStackTableCompanion copyWith(
-      {Value<String>? oreId, Value<int>? qty, Value<int>? rowid}) {
+  OreStackTableCompanion copyWith({
+    Value<String>? oreId,
+    Value<int>? qty,
+    Value<int>? rowid,
+  }) {
     return OreStackTableCompanion(
       oreId: oreId ?? this.oreId,
       qty: qty ?? this.qty,
@@ -713,83 +835,134 @@ class $ItemsTableTable extends ItemsTable
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
-      'id', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
-  static const VerificationMeta _recipeIdMeta =
-      const VerificationMeta('recipeId');
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recipeIdMeta = const VerificationMeta(
+    'recipeId',
+  );
   @override
   late final GeneratedColumn<String> recipeId = GeneratedColumn<String>(
-      'recipe_id', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
-  static const VerificationMeta _primaryOreIdMeta =
-      const VerificationMeta('primaryOreId');
+    'recipe_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _primaryOreIdMeta = const VerificationMeta(
+    'primaryOreId',
+  );
   @override
   late final GeneratedColumn<String> primaryOreId = GeneratedColumn<String>(
-      'primary_ore_id', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
-  static const VerificationMeta _impurityOreIdMeta =
-      const VerificationMeta('impurityOreId');
+    'primary_ore_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _impurityOreIdMeta = const VerificationMeta(
+    'impurityOreId',
+  );
   @override
   late final GeneratedColumn<String> impurityOreId = GeneratedColumn<String>(
-      'impurity_ore_id', aliasedName, true,
-      type: DriftSqlType.string, requiredDuringInsert: false);
-  static const VerificationMeta _impurityShareMeta =
-      const VerificationMeta('impurityShare');
+    'impurity_ore_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _impurityShareMeta = const VerificationMeta(
+    'impurityShare',
+  );
   @override
   late final GeneratedColumn<double> impurityShare = GeneratedColumn<double>(
-      'impurity_share', aliasedName, false,
-      type: DriftSqlType.double, requiredDuringInsert: true);
-  static const VerificationMeta _qualityRollMeta =
-      const VerificationMeta('qualityRoll');
+    'impurity_share',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _qualityRollMeta = const VerificationMeta(
+    'qualityRoll',
+  );
   @override
   late final GeneratedColumn<int> qualityRoll = GeneratedColumn<int>(
-      'quality_roll', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
-  static const VerificationMeta _colorArgbMeta =
-      const VerificationMeta('colorArgb');
+    'quality_roll',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _colorArgbMeta = const VerificationMeta(
+    'colorArgb',
+  );
   @override
   late final GeneratedColumn<int> colorArgb = GeneratedColumn<int>(
-      'color_argb', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
-  static const VerificationMeta _forgingSkillMeta =
-      const VerificationMeta('forgingSkill');
+    'color_argb',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _forgingSkillMeta = const VerificationMeta(
+    'forgingSkill',
+  );
   @override
   late final GeneratedColumn<int> forgingSkill = GeneratedColumn<int>(
-      'forging_skill', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
-  static const VerificationMeta _createdAtMillisMeta =
-      const VerificationMeta('createdAtMillis');
+    'forging_skill',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMillisMeta = const VerificationMeta(
+    'createdAtMillis',
+  );
   @override
   late final GeneratedColumn<int> createdAtMillis = GeneratedColumn<int>(
-      'created_at_millis', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
-  static const VerificationMeta _equippedSlotMeta =
-      const VerificationMeta('equippedSlot');
+    'created_at_millis',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _equippedSlotMeta = const VerificationMeta(
+    'equippedSlot',
+  );
   @override
   late final GeneratedColumn<String> equippedSlot = GeneratedColumn<String>(
-      'equipped_slot', aliasedName, true,
-      type: DriftSqlType.string, requiredDuringInsert: false);
+    'equipped_slot',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
-        id,
-        recipeId,
-        primaryOreId,
-        impurityOreId,
-        impurityShare,
-        qualityRoll,
-        colorArgb,
-        forgingSkill,
-        createdAtMillis,
-        equippedSlot
-      ];
+    id,
+    recipeId,
+    primaryOreId,
+    impurityOreId,
+    impurityShare,
+    qualityRoll,
+    colorArgb,
+    forgingSkill,
+    createdAtMillis,
+    equippedSlot,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'items_table';
   @override
-  VerificationContext validateIntegrity(Insertable<ItemRow> instance,
-      {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<ItemRow> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
@@ -798,68 +971,93 @@ class $ItemsTableTable extends ItemsTable
       context.missing(_idMeta);
     }
     if (data.containsKey('recipe_id')) {
-      context.handle(_recipeIdMeta,
-          recipeId.isAcceptableOrUnknown(data['recipe_id']!, _recipeIdMeta));
+      context.handle(
+        _recipeIdMeta,
+        recipeId.isAcceptableOrUnknown(data['recipe_id']!, _recipeIdMeta),
+      );
     } else if (isInserting) {
       context.missing(_recipeIdMeta);
     }
     if (data.containsKey('primary_ore_id')) {
       context.handle(
+        _primaryOreIdMeta,
+        primaryOreId.isAcceptableOrUnknown(
+          data['primary_ore_id']!,
           _primaryOreIdMeta,
-          primaryOreId.isAcceptableOrUnknown(
-              data['primary_ore_id']!, _primaryOreIdMeta));
+        ),
+      );
     } else if (isInserting) {
       context.missing(_primaryOreIdMeta);
     }
     if (data.containsKey('impurity_ore_id')) {
       context.handle(
+        _impurityOreIdMeta,
+        impurityOreId.isAcceptableOrUnknown(
+          data['impurity_ore_id']!,
           _impurityOreIdMeta,
-          impurityOreId.isAcceptableOrUnknown(
-              data['impurity_ore_id']!, _impurityOreIdMeta));
+        ),
+      );
     }
     if (data.containsKey('impurity_share')) {
       context.handle(
+        _impurityShareMeta,
+        impurityShare.isAcceptableOrUnknown(
+          data['impurity_share']!,
           _impurityShareMeta,
-          impurityShare.isAcceptableOrUnknown(
-              data['impurity_share']!, _impurityShareMeta));
+        ),
+      );
     } else if (isInserting) {
       context.missing(_impurityShareMeta);
     }
     if (data.containsKey('quality_roll')) {
       context.handle(
+        _qualityRollMeta,
+        qualityRoll.isAcceptableOrUnknown(
+          data['quality_roll']!,
           _qualityRollMeta,
-          qualityRoll.isAcceptableOrUnknown(
-              data['quality_roll']!, _qualityRollMeta));
+        ),
+      );
     } else if (isInserting) {
       context.missing(_qualityRollMeta);
     }
     if (data.containsKey('color_argb')) {
-      context.handle(_colorArgbMeta,
-          colorArgb.isAcceptableOrUnknown(data['color_argb']!, _colorArgbMeta));
+      context.handle(
+        _colorArgbMeta,
+        colorArgb.isAcceptableOrUnknown(data['color_argb']!, _colorArgbMeta),
+      );
     } else if (isInserting) {
       context.missing(_colorArgbMeta);
     }
     if (data.containsKey('forging_skill')) {
       context.handle(
+        _forgingSkillMeta,
+        forgingSkill.isAcceptableOrUnknown(
+          data['forging_skill']!,
           _forgingSkillMeta,
-          forgingSkill.isAcceptableOrUnknown(
-              data['forging_skill']!, _forgingSkillMeta));
+        ),
+      );
     } else if (isInserting) {
       context.missing(_forgingSkillMeta);
     }
     if (data.containsKey('created_at_millis')) {
       context.handle(
+        _createdAtMillisMeta,
+        createdAtMillis.isAcceptableOrUnknown(
+          data['created_at_millis']!,
           _createdAtMillisMeta,
-          createdAtMillis.isAcceptableOrUnknown(
-              data['created_at_millis']!, _createdAtMillisMeta));
+        ),
+      );
     } else if (isInserting) {
       context.missing(_createdAtMillisMeta);
     }
     if (data.containsKey('equipped_slot')) {
       context.handle(
+        _equippedSlotMeta,
+        equippedSlot.isAcceptableOrUnknown(
+          data['equipped_slot']!,
           _equippedSlotMeta,
-          equippedSlot.isAcceptableOrUnknown(
-              data['equipped_slot']!, _equippedSlotMeta));
+        ),
+      );
     }
     return context;
   }
@@ -870,26 +1068,46 @@ class $ItemsTableTable extends ItemsTable
   ItemRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return ItemRow(
-      id: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
-      recipeId: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}recipe_id'])!,
-      primaryOreId: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}primary_ore_id'])!,
-      impurityOreId: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}impurity_ore_id']),
-      impurityShare: attachedDatabase.typeMapping
-          .read(DriftSqlType.double, data['${effectivePrefix}impurity_share'])!,
-      qualityRoll: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}quality_roll'])!,
-      colorArgb: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}color_argb'])!,
-      forgingSkill: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}forging_skill'])!,
-      createdAtMillis: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}created_at_millis'])!,
-      equippedSlot: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}equipped_slot']),
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      recipeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}recipe_id'],
+      )!,
+      primaryOreId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}primary_ore_id'],
+      )!,
+      impurityOreId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}impurity_ore_id'],
+      ),
+      impurityShare: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}impurity_share'],
+      )!,
+      qualityRoll: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quality_roll'],
+      )!,
+      colorArgb: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}color_argb'],
+      )!,
+      forgingSkill: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}forging_skill'],
+      )!,
+      createdAtMillis: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_millis'],
+      )!,
+      equippedSlot: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}equipped_slot'],
+      ),
     );
   }
 
@@ -910,17 +1128,18 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
   final int forgingSkill;
   final int createdAtMillis;
   final String? equippedSlot;
-  const ItemRow(
-      {required this.id,
-      required this.recipeId,
-      required this.primaryOreId,
-      this.impurityOreId,
-      required this.impurityShare,
-      required this.qualityRoll,
-      required this.colorArgb,
-      required this.forgingSkill,
-      required this.createdAtMillis,
-      this.equippedSlot});
+  const ItemRow({
+    required this.id,
+    required this.recipeId,
+    required this.primaryOreId,
+    this.impurityOreId,
+    required this.impurityShare,
+    required this.qualityRoll,
+    required this.colorArgb,
+    required this.forgingSkill,
+    required this.createdAtMillis,
+    this.equippedSlot,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -960,8 +1179,10 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
     );
   }
 
-  factory ItemRow.fromJson(Map<String, dynamic> json,
-      {ValueSerializer? serializer}) {
+  factory ItemRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return ItemRow(
       id: serializer.fromJson<String>(json['id']),
@@ -993,31 +1214,31 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
     };
   }
 
-  ItemRow copyWith(
-          {String? id,
-          String? recipeId,
-          String? primaryOreId,
-          Value<String?> impurityOreId = const Value.absent(),
-          double? impurityShare,
-          int? qualityRoll,
-          int? colorArgb,
-          int? forgingSkill,
-          int? createdAtMillis,
-          Value<String?> equippedSlot = const Value.absent()}) =>
-      ItemRow(
-        id: id ?? this.id,
-        recipeId: recipeId ?? this.recipeId,
-        primaryOreId: primaryOreId ?? this.primaryOreId,
-        impurityOreId:
-            impurityOreId.present ? impurityOreId.value : this.impurityOreId,
-        impurityShare: impurityShare ?? this.impurityShare,
-        qualityRoll: qualityRoll ?? this.qualityRoll,
-        colorArgb: colorArgb ?? this.colorArgb,
-        forgingSkill: forgingSkill ?? this.forgingSkill,
-        createdAtMillis: createdAtMillis ?? this.createdAtMillis,
-        equippedSlot:
-            equippedSlot.present ? equippedSlot.value : this.equippedSlot,
-      );
+  ItemRow copyWith({
+    String? id,
+    String? recipeId,
+    String? primaryOreId,
+    Value<String?> impurityOreId = const Value.absent(),
+    double? impurityShare,
+    int? qualityRoll,
+    int? colorArgb,
+    int? forgingSkill,
+    int? createdAtMillis,
+    Value<String?> equippedSlot = const Value.absent(),
+  }) => ItemRow(
+    id: id ?? this.id,
+    recipeId: recipeId ?? this.recipeId,
+    primaryOreId: primaryOreId ?? this.primaryOreId,
+    impurityOreId: impurityOreId.present
+        ? impurityOreId.value
+        : this.impurityOreId,
+    impurityShare: impurityShare ?? this.impurityShare,
+    qualityRoll: qualityRoll ?? this.qualityRoll,
+    colorArgb: colorArgb ?? this.colorArgb,
+    forgingSkill: forgingSkill ?? this.forgingSkill,
+    createdAtMillis: createdAtMillis ?? this.createdAtMillis,
+    equippedSlot: equippedSlot.present ? equippedSlot.value : this.equippedSlot,
+  );
   ItemRow copyWithCompanion(ItemsTableCompanion data) {
     return ItemRow(
       id: data.id.present ? data.id.value : this.id,
@@ -1031,8 +1252,9 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
       impurityShare: data.impurityShare.present
           ? data.impurityShare.value
           : this.impurityShare,
-      qualityRoll:
-          data.qualityRoll.present ? data.qualityRoll.value : this.qualityRoll,
+      qualityRoll: data.qualityRoll.present
+          ? data.qualityRoll.value
+          : this.qualityRoll,
       colorArgb: data.colorArgb.present ? data.colorArgb.value : this.colorArgb,
       forgingSkill: data.forgingSkill.present
           ? data.forgingSkill.value
@@ -1065,16 +1287,17 @@ class ItemRow extends DataClass implements Insertable<ItemRow> {
 
   @override
   int get hashCode => Object.hash(
-      id,
-      recipeId,
-      primaryOreId,
-      impurityOreId,
-      impurityShare,
-      qualityRoll,
-      colorArgb,
-      forgingSkill,
-      createdAtMillis,
-      equippedSlot);
+    id,
+    recipeId,
+    primaryOreId,
+    impurityOreId,
+    impurityShare,
+    qualityRoll,
+    colorArgb,
+    forgingSkill,
+    createdAtMillis,
+    equippedSlot,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1128,14 +1351,14 @@ class ItemsTableCompanion extends UpdateCompanion<ItemRow> {
     required int createdAtMillis,
     this.equippedSlot = const Value.absent(),
     this.rowid = const Value.absent(),
-  })  : id = Value(id),
-        recipeId = Value(recipeId),
-        primaryOreId = Value(primaryOreId),
-        impurityShare = Value(impurityShare),
-        qualityRoll = Value(qualityRoll),
-        colorArgb = Value(colorArgb),
-        forgingSkill = Value(forgingSkill),
-        createdAtMillis = Value(createdAtMillis);
+  }) : id = Value(id),
+       recipeId = Value(recipeId),
+       primaryOreId = Value(primaryOreId),
+       impurityShare = Value(impurityShare),
+       qualityRoll = Value(qualityRoll),
+       colorArgb = Value(colorArgb),
+       forgingSkill = Value(forgingSkill),
+       createdAtMillis = Value(createdAtMillis);
   static Insertable<ItemRow> custom({
     Expression<String>? id,
     Expression<String>? recipeId,
@@ -1164,18 +1387,19 @@ class ItemsTableCompanion extends UpdateCompanion<ItemRow> {
     });
   }
 
-  ItemsTableCompanion copyWith(
-      {Value<String>? id,
-      Value<String>? recipeId,
-      Value<String>? primaryOreId,
-      Value<String?>? impurityOreId,
-      Value<double>? impurityShare,
-      Value<int>? qualityRoll,
-      Value<int>? colorArgb,
-      Value<int>? forgingSkill,
-      Value<int>? createdAtMillis,
-      Value<String?>? equippedSlot,
-      Value<int>? rowid}) {
+  ItemsTableCompanion copyWith({
+    Value<String>? id,
+    Value<String>? recipeId,
+    Value<String>? primaryOreId,
+    Value<String?>? impurityOreId,
+    Value<double>? impurityShare,
+    Value<int>? qualityRoll,
+    Value<int>? colorArgb,
+    Value<int>? forgingSkill,
+    Value<int>? createdAtMillis,
+    Value<String?>? equippedSlot,
+    Value<int>? rowid,
+  }) {
     return ItemsTableCompanion(
       id: id ?? this.id,
       recipeId: recipeId ?? this.recipeId,
@@ -1259,36 +1483,39 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities =>
-      [playerTable, oreStackTable, itemsTable];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    playerTable,
+    oreStackTable,
+    itemsTable,
+  ];
 }
 
-typedef $$PlayerTableTableCreateCompanionBuilder = PlayerTableCompanion
-    Function({
-  Value<int> id,
-  required int level,
-  required int xp,
-  required int miningSkill,
-  required int forgingSkill,
-  required int stamina,
-  required int staminaUpdatedAtMillis,
-  required int pityCounter,
-  required int rngSeed,
-  required int rngCounter,
-});
-typedef $$PlayerTableTableUpdateCompanionBuilder = PlayerTableCompanion
-    Function({
-  Value<int> id,
-  Value<int> level,
-  Value<int> xp,
-  Value<int> miningSkill,
-  Value<int> forgingSkill,
-  Value<int> stamina,
-  Value<int> staminaUpdatedAtMillis,
-  Value<int> pityCounter,
-  Value<int> rngSeed,
-  Value<int> rngCounter,
-});
+typedef $$PlayerTableTableCreateCompanionBuilder =
+    PlayerTableCompanion Function({
+      Value<int> id,
+      required int level,
+      required int xp,
+      required int miningSkill,
+      required int forgingSkill,
+      required int stamina,
+      required int staminaUpdatedAtMillis,
+      required int pityCounter,
+      required int rngSeed,
+      required int rngCounter,
+    });
+typedef $$PlayerTableTableUpdateCompanionBuilder =
+    PlayerTableCompanion Function({
+      Value<int> id,
+      Value<int> level,
+      Value<int> xp,
+      Value<int> miningSkill,
+      Value<int> forgingSkill,
+      Value<int> stamina,
+      Value<int> staminaUpdatedAtMillis,
+      Value<int> pityCounter,
+      Value<int> rngSeed,
+      Value<int> rngCounter,
+    });
 
 class $$PlayerTableTableFilterComposer
     extends Composer<_$AppDatabase, $PlayerTableTable> {
@@ -1300,35 +1527,54 @@ class $$PlayerTableTableFilterComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   ColumnFilters<int> get id => $composableBuilder(
-      column: $table.id, builder: (column) => ColumnFilters(column));
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get level => $composableBuilder(
-      column: $table.level, builder: (column) => ColumnFilters(column));
+    column: $table.level,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get xp => $composableBuilder(
-      column: $table.xp, builder: (column) => ColumnFilters(column));
+    column: $table.xp,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get miningSkill => $composableBuilder(
-      column: $table.miningSkill, builder: (column) => ColumnFilters(column));
+    column: $table.miningSkill,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get forgingSkill => $composableBuilder(
-      column: $table.forgingSkill, builder: (column) => ColumnFilters(column));
+    column: $table.forgingSkill,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get stamina => $composableBuilder(
-      column: $table.stamina, builder: (column) => ColumnFilters(column));
+    column: $table.stamina,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get staminaUpdatedAtMillis => $composableBuilder(
-      column: $table.staminaUpdatedAtMillis,
-      builder: (column) => ColumnFilters(column));
+    column: $table.staminaUpdatedAtMillis,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get pityCounter => $composableBuilder(
-      column: $table.pityCounter, builder: (column) => ColumnFilters(column));
+    column: $table.pityCounter,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get rngSeed => $composableBuilder(
-      column: $table.rngSeed, builder: (column) => ColumnFilters(column));
+    column: $table.rngSeed,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get rngCounter => $composableBuilder(
-      column: $table.rngCounter, builder: (column) => ColumnFilters(column));
+    column: $table.rngCounter,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$PlayerTableTableOrderingComposer
@@ -1341,36 +1587,54 @@ class $$PlayerTableTableOrderingComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   ColumnOrderings<int> get id => $composableBuilder(
-      column: $table.id, builder: (column) => ColumnOrderings(column));
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get level => $composableBuilder(
-      column: $table.level, builder: (column) => ColumnOrderings(column));
+    column: $table.level,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get xp => $composableBuilder(
-      column: $table.xp, builder: (column) => ColumnOrderings(column));
+    column: $table.xp,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get miningSkill => $composableBuilder(
-      column: $table.miningSkill, builder: (column) => ColumnOrderings(column));
+    column: $table.miningSkill,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get forgingSkill => $composableBuilder(
-      column: $table.forgingSkill,
-      builder: (column) => ColumnOrderings(column));
+    column: $table.forgingSkill,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get stamina => $composableBuilder(
-      column: $table.stamina, builder: (column) => ColumnOrderings(column));
+    column: $table.stamina,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get staminaUpdatedAtMillis => $composableBuilder(
-      column: $table.staminaUpdatedAtMillis,
-      builder: (column) => ColumnOrderings(column));
+    column: $table.staminaUpdatedAtMillis,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get pityCounter => $composableBuilder(
-      column: $table.pityCounter, builder: (column) => ColumnOrderings(column));
+    column: $table.pityCounter,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get rngSeed => $composableBuilder(
-      column: $table.rngSeed, builder: (column) => ColumnOrderings(column));
+    column: $table.rngSeed,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get rngCounter => $composableBuilder(
-      column: $table.rngCounter, builder: (column) => ColumnOrderings(column));
+    column: $table.rngCounter,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$PlayerTableTableAnnotationComposer
@@ -1392,41 +1656,58 @@ class $$PlayerTableTableAnnotationComposer
       $composableBuilder(column: $table.xp, builder: (column) => column);
 
   GeneratedColumn<int> get miningSkill => $composableBuilder(
-      column: $table.miningSkill, builder: (column) => column);
+    column: $table.miningSkill,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<int> get forgingSkill => $composableBuilder(
-      column: $table.forgingSkill, builder: (column) => column);
+    column: $table.forgingSkill,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<int> get stamina =>
       $composableBuilder(column: $table.stamina, builder: (column) => column);
 
   GeneratedColumn<int> get staminaUpdatedAtMillis => $composableBuilder(
-      column: $table.staminaUpdatedAtMillis, builder: (column) => column);
+    column: $table.staminaUpdatedAtMillis,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<int> get pityCounter => $composableBuilder(
-      column: $table.pityCounter, builder: (column) => column);
+    column: $table.pityCounter,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<int> get rngSeed =>
       $composableBuilder(column: $table.rngSeed, builder: (column) => column);
 
   GeneratedColumn<int> get rngCounter => $composableBuilder(
-      column: $table.rngCounter, builder: (column) => column);
+    column: $table.rngCounter,
+    builder: (column) => column,
+  );
 }
 
-class $$PlayerTableTableTableManager extends RootTableManager<
-    _$AppDatabase,
-    $PlayerTableTable,
-    PlayerRow,
-    $$PlayerTableTableFilterComposer,
-    $$PlayerTableTableOrderingComposer,
-    $$PlayerTableTableAnnotationComposer,
-    $$PlayerTableTableCreateCompanionBuilder,
-    $$PlayerTableTableUpdateCompanionBuilder,
-    (PlayerRow, BaseReferences<_$AppDatabase, $PlayerTableTable, PlayerRow>),
-    PlayerRow,
-    PrefetchHooks Function()> {
+class $$PlayerTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PlayerTableTable,
+          PlayerRow,
+          $$PlayerTableTableFilterComposer,
+          $$PlayerTableTableOrderingComposer,
+          $$PlayerTableTableAnnotationComposer,
+          $$PlayerTableTableCreateCompanionBuilder,
+          $$PlayerTableTableUpdateCompanionBuilder,
+          (
+            PlayerRow,
+            BaseReferences<_$AppDatabase, $PlayerTableTable, PlayerRow>,
+          ),
+          PlayerRow,
+          PrefetchHooks Function()
+        > {
   $$PlayerTableTableTableManager(_$AppDatabase db, $PlayerTableTable table)
-      : super(TableManagerState(
+    : super(
+        TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
@@ -1435,89 +1716,97 @@ class $$PlayerTableTableTableManager extends RootTableManager<
               $$PlayerTableTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$PlayerTableTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<int> id = const Value.absent(),
-            Value<int> level = const Value.absent(),
-            Value<int> xp = const Value.absent(),
-            Value<int> miningSkill = const Value.absent(),
-            Value<int> forgingSkill = const Value.absent(),
-            Value<int> stamina = const Value.absent(),
-            Value<int> staminaUpdatedAtMillis = const Value.absent(),
-            Value<int> pityCounter = const Value.absent(),
-            Value<int> rngSeed = const Value.absent(),
-            Value<int> rngCounter = const Value.absent(),
-          }) =>
-              PlayerTableCompanion(
-            id: id,
-            level: level,
-            xp: xp,
-            miningSkill: miningSkill,
-            forgingSkill: forgingSkill,
-            stamina: stamina,
-            staminaUpdatedAtMillis: staminaUpdatedAtMillis,
-            pityCounter: pityCounter,
-            rngSeed: rngSeed,
-            rngCounter: rngCounter,
-          ),
-          createCompanionCallback: ({
-            Value<int> id = const Value.absent(),
-            required int level,
-            required int xp,
-            required int miningSkill,
-            required int forgingSkill,
-            required int stamina,
-            required int staminaUpdatedAtMillis,
-            required int pityCounter,
-            required int rngSeed,
-            required int rngCounter,
-          }) =>
-              PlayerTableCompanion.insert(
-            id: id,
-            level: level,
-            xp: xp,
-            miningSkill: miningSkill,
-            forgingSkill: forgingSkill,
-            stamina: stamina,
-            staminaUpdatedAtMillis: staminaUpdatedAtMillis,
-            pityCounter: pityCounter,
-            rngSeed: rngSeed,
-            rngCounter: rngCounter,
-          ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> level = const Value.absent(),
+                Value<int> xp = const Value.absent(),
+                Value<int> miningSkill = const Value.absent(),
+                Value<int> forgingSkill = const Value.absent(),
+                Value<int> stamina = const Value.absent(),
+                Value<int> staminaUpdatedAtMillis = const Value.absent(),
+                Value<int> pityCounter = const Value.absent(),
+                Value<int> rngSeed = const Value.absent(),
+                Value<int> rngCounter = const Value.absent(),
+              }) => PlayerTableCompanion(
+                id: id,
+                level: level,
+                xp: xp,
+                miningSkill: miningSkill,
+                forgingSkill: forgingSkill,
+                stamina: stamina,
+                staminaUpdatedAtMillis: staminaUpdatedAtMillis,
+                pityCounter: pityCounter,
+                rngSeed: rngSeed,
+                rngCounter: rngCounter,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int level,
+                required int xp,
+                required int miningSkill,
+                required int forgingSkill,
+                required int stamina,
+                required int staminaUpdatedAtMillis,
+                required int pityCounter,
+                required int rngSeed,
+                required int rngCounter,
+              }) => PlayerTableCompanion.insert(
+                id: id,
+                level: level,
+                xp: xp,
+                miningSkill: miningSkill,
+                forgingSkill: forgingSkill,
+                stamina: stamina,
+                staminaUpdatedAtMillis: staminaUpdatedAtMillis,
+                pityCounter: pityCounter,
+                rngSeed: rngSeed,
+                rngCounter: rngCounter,
+              ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (
-                    e.readTable<$PlayerTableTable, PlayerRow>(table),
-                    BaseReferences<_$AppDatabase, $PlayerTableTable, PlayerRow>(
-                        db, table, e)
-                  ))
+              .map(
+                (e) => (
+                  e.readTable<$PlayerTableTable, PlayerRow>(table),
+                  BaseReferences<_$AppDatabase, $PlayerTableTable, PlayerRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
-        ));
+        ),
+      );
 }
 
-typedef $$PlayerTableTableProcessedTableManager = ProcessedTableManager<
-    _$AppDatabase,
-    $PlayerTableTable,
-    PlayerRow,
-    $$PlayerTableTableFilterComposer,
-    $$PlayerTableTableOrderingComposer,
-    $$PlayerTableTableAnnotationComposer,
-    $$PlayerTableTableCreateCompanionBuilder,
-    $$PlayerTableTableUpdateCompanionBuilder,
-    (PlayerRow, BaseReferences<_$AppDatabase, $PlayerTableTable, PlayerRow>),
-    PlayerRow,
-    PrefetchHooks Function()>;
-typedef $$OreStackTableTableCreateCompanionBuilder = OreStackTableCompanion
-    Function({
-  required String oreId,
-  required int qty,
-  Value<int> rowid,
-});
-typedef $$OreStackTableTableUpdateCompanionBuilder = OreStackTableCompanion
-    Function({
-  Value<String> oreId,
-  Value<int> qty,
-  Value<int> rowid,
-});
+typedef $$PlayerTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PlayerTableTable,
+      PlayerRow,
+      $$PlayerTableTableFilterComposer,
+      $$PlayerTableTableOrderingComposer,
+      $$PlayerTableTableAnnotationComposer,
+      $$PlayerTableTableCreateCompanionBuilder,
+      $$PlayerTableTableUpdateCompanionBuilder,
+      (PlayerRow, BaseReferences<_$AppDatabase, $PlayerTableTable, PlayerRow>),
+      PlayerRow,
+      PrefetchHooks Function()
+    >;
+typedef $$OreStackTableTableCreateCompanionBuilder =
+    OreStackTableCompanion Function({
+      required String oreId,
+      required int qty,
+      Value<int> rowid,
+    });
+typedef $$OreStackTableTableUpdateCompanionBuilder =
+    OreStackTableCompanion Function({
+      Value<String> oreId,
+      Value<int> qty,
+      Value<int> rowid,
+    });
 
 class $$OreStackTableTableFilterComposer
     extends Composer<_$AppDatabase, $OreStackTableTable> {
@@ -1529,10 +1818,14 @@ class $$OreStackTableTableFilterComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   ColumnFilters<String> get oreId => $composableBuilder(
-      column: $table.oreId, builder: (column) => ColumnFilters(column));
+    column: $table.oreId,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get qty => $composableBuilder(
-      column: $table.qty, builder: (column) => ColumnFilters(column));
+    column: $table.qty,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$OreStackTableTableOrderingComposer
@@ -1545,10 +1838,14 @@ class $$OreStackTableTableOrderingComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   ColumnOrderings<String> get oreId => $composableBuilder(
-      column: $table.oreId, builder: (column) => ColumnOrderings(column));
+    column: $table.oreId,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get qty => $composableBuilder(
-      column: $table.qty, builder: (column) => ColumnOrderings(column));
+    column: $table.qty,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$OreStackTableTableAnnotationComposer
@@ -1567,23 +1864,27 @@ class $$OreStackTableTableAnnotationComposer
       $composableBuilder(column: $table.qty, builder: (column) => column);
 }
 
-class $$OreStackTableTableTableManager extends RootTableManager<
-    _$AppDatabase,
-    $OreStackTableTable,
-    OreStackRow,
-    $$OreStackTableTableFilterComposer,
-    $$OreStackTableTableOrderingComposer,
-    $$OreStackTableTableAnnotationComposer,
-    $$OreStackTableTableCreateCompanionBuilder,
-    $$OreStackTableTableUpdateCompanionBuilder,
-    (
-      OreStackRow,
-      BaseReferences<_$AppDatabase, $OreStackTableTable, OreStackRow>
-    ),
-    OreStackRow,
-    PrefetchHooks Function()> {
+class $$OreStackTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $OreStackTableTable,
+          OreStackRow,
+          $$OreStackTableTableFilterComposer,
+          $$OreStackTableTableOrderingComposer,
+          $$OreStackTableTableAnnotationComposer,
+          $$OreStackTableTableCreateCompanionBuilder,
+          $$OreStackTableTableUpdateCompanionBuilder,
+          (
+            OreStackRow,
+            BaseReferences<_$AppDatabase, $OreStackTableTable, OreStackRow>,
+          ),
+          OreStackRow,
+          PrefetchHooks Function()
+        > {
   $$OreStackTableTableTableManager(_$AppDatabase db, $OreStackTableTable table)
-      : super(TableManagerState(
+    : super(
+        TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
@@ -1596,48 +1897,51 @@ class $$OreStackTableTableTableManager extends RootTableManager<
             Value<String> oreId = const Value.absent(),
             Value<int> qty = const Value.absent(),
             Value<int> rowid = const Value.absent(),
-          }) =>
-              OreStackTableCompanion(
-            oreId: oreId,
-            qty: qty,
-            rowid: rowid,
-          ),
-          createCompanionCallback: ({
-            required String oreId,
-            required int qty,
-            Value<int> rowid = const Value.absent(),
-          }) =>
-              OreStackTableCompanion.insert(
-            oreId: oreId,
-            qty: qty,
-            rowid: rowid,
-          ),
+          }) => OreStackTableCompanion(oreId: oreId, qty: qty, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String oreId,
+                required int qty,
+                Value<int> rowid = const Value.absent(),
+              }) => OreStackTableCompanion.insert(
+                oreId: oreId,
+                qty: qty,
+                rowid: rowid,
+              ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (
-                    e.readTable<$OreStackTableTable, OreStackRow>(table),
-                    BaseReferences<_$AppDatabase, $OreStackTableTable,
-                        OreStackRow>(db, table, e)
-                  ))
+              .map(
+                (e) => (
+                  e.readTable<$OreStackTableTable, OreStackRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $OreStackTableTable,
+                    OreStackRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
-        ));
+        ),
+      );
 }
 
-typedef $$OreStackTableTableProcessedTableManager = ProcessedTableManager<
-    _$AppDatabase,
-    $OreStackTableTable,
-    OreStackRow,
-    $$OreStackTableTableFilterComposer,
-    $$OreStackTableTableOrderingComposer,
-    $$OreStackTableTableAnnotationComposer,
-    $$OreStackTableTableCreateCompanionBuilder,
-    $$OreStackTableTableUpdateCompanionBuilder,
-    (
+typedef $$OreStackTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $OreStackTableTable,
       OreStackRow,
-      BaseReferences<_$AppDatabase, $OreStackTableTable, OreStackRow>
-    ),
-    OreStackRow,
-    PrefetchHooks Function()>;
+      $$OreStackTableTableFilterComposer,
+      $$OreStackTableTableOrderingComposer,
+      $$OreStackTableTableAnnotationComposer,
+      $$OreStackTableTableCreateCompanionBuilder,
+      $$OreStackTableTableUpdateCompanionBuilder,
+      (
+        OreStackRow,
+        BaseReferences<_$AppDatabase, $OreStackTableTable, OreStackRow>,
+      ),
+      OreStackRow,
+      PrefetchHooks Function()
+    >;
 typedef $$ItemsTableTableCreateCompanionBuilder = ItemsTableCompanion Function({
   required String id,
   required String recipeId,
@@ -1675,35 +1979,54 @@ class $$ItemsTableTableFilterComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   ColumnFilters<String> get id => $composableBuilder(
-      column: $table.id, builder: (column) => ColumnFilters(column));
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get recipeId => $composableBuilder(
-      column: $table.recipeId, builder: (column) => ColumnFilters(column));
+    column: $table.recipeId,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get primaryOreId => $composableBuilder(
-      column: $table.primaryOreId, builder: (column) => ColumnFilters(column));
+    column: $table.primaryOreId,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get impurityOreId => $composableBuilder(
-      column: $table.impurityOreId, builder: (column) => ColumnFilters(column));
+    column: $table.impurityOreId,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<double> get impurityShare => $composableBuilder(
-      column: $table.impurityShare, builder: (column) => ColumnFilters(column));
+    column: $table.impurityShare,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get qualityRoll => $composableBuilder(
-      column: $table.qualityRoll, builder: (column) => ColumnFilters(column));
+    column: $table.qualityRoll,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get colorArgb => $composableBuilder(
-      column: $table.colorArgb, builder: (column) => ColumnFilters(column));
+    column: $table.colorArgb,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get forgingSkill => $composableBuilder(
-      column: $table.forgingSkill, builder: (column) => ColumnFilters(column));
+    column: $table.forgingSkill,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<int> get createdAtMillis => $composableBuilder(
-      column: $table.createdAtMillis,
-      builder: (column) => ColumnFilters(column));
+    column: $table.createdAtMillis,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get equippedSlot => $composableBuilder(
-      column: $table.equippedSlot, builder: (column) => ColumnFilters(column));
+    column: $table.equippedSlot,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$ItemsTableTableOrderingComposer
@@ -1716,40 +2039,54 @@ class $$ItemsTableTableOrderingComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   ColumnOrderings<String> get id => $composableBuilder(
-      column: $table.id, builder: (column) => ColumnOrderings(column));
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get recipeId => $composableBuilder(
-      column: $table.recipeId, builder: (column) => ColumnOrderings(column));
+    column: $table.recipeId,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get primaryOreId => $composableBuilder(
-      column: $table.primaryOreId,
-      builder: (column) => ColumnOrderings(column));
+    column: $table.primaryOreId,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get impurityOreId => $composableBuilder(
-      column: $table.impurityOreId,
-      builder: (column) => ColumnOrderings(column));
+    column: $table.impurityOreId,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<double> get impurityShare => $composableBuilder(
-      column: $table.impurityShare,
-      builder: (column) => ColumnOrderings(column));
+    column: $table.impurityShare,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get qualityRoll => $composableBuilder(
-      column: $table.qualityRoll, builder: (column) => ColumnOrderings(column));
+    column: $table.qualityRoll,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get colorArgb => $composableBuilder(
-      column: $table.colorArgb, builder: (column) => ColumnOrderings(column));
+    column: $table.colorArgb,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get forgingSkill => $composableBuilder(
-      column: $table.forgingSkill,
-      builder: (column) => ColumnOrderings(column));
+    column: $table.forgingSkill,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<int> get createdAtMillis => $composableBuilder(
-      column: $table.createdAtMillis,
-      builder: (column) => ColumnOrderings(column));
+    column: $table.createdAtMillis,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get equippedSlot => $composableBuilder(
-      column: $table.equippedSlot,
-      builder: (column) => ColumnOrderings(column));
+    column: $table.equippedSlot,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ItemsTableTableAnnotationComposer
@@ -1768,44 +2105,62 @@ class $$ItemsTableTableAnnotationComposer
       $composableBuilder(column: $table.recipeId, builder: (column) => column);
 
   GeneratedColumn<String> get primaryOreId => $composableBuilder(
-      column: $table.primaryOreId, builder: (column) => column);
+    column: $table.primaryOreId,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get impurityOreId => $composableBuilder(
-      column: $table.impurityOreId, builder: (column) => column);
+    column: $table.impurityOreId,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<double> get impurityShare => $composableBuilder(
-      column: $table.impurityShare, builder: (column) => column);
+    column: $table.impurityShare,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<int> get qualityRoll => $composableBuilder(
-      column: $table.qualityRoll, builder: (column) => column);
+    column: $table.qualityRoll,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<int> get colorArgb =>
       $composableBuilder(column: $table.colorArgb, builder: (column) => column);
 
   GeneratedColumn<int> get forgingSkill => $composableBuilder(
-      column: $table.forgingSkill, builder: (column) => column);
+    column: $table.forgingSkill,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<int> get createdAtMillis => $composableBuilder(
-      column: $table.createdAtMillis, builder: (column) => column);
+    column: $table.createdAtMillis,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get equippedSlot => $composableBuilder(
-      column: $table.equippedSlot, builder: (column) => column);
+    column: $table.equippedSlot,
+    builder: (column) => column,
+  );
 }
 
-class $$ItemsTableTableTableManager extends RootTableManager<
-    _$AppDatabase,
-    $ItemsTableTable,
-    ItemRow,
-    $$ItemsTableTableFilterComposer,
-    $$ItemsTableTableOrderingComposer,
-    $$ItemsTableTableAnnotationComposer,
-    $$ItemsTableTableCreateCompanionBuilder,
-    $$ItemsTableTableUpdateCompanionBuilder,
-    (ItemRow, BaseReferences<_$AppDatabase, $ItemsTableTable, ItemRow>),
-    ItemRow,
-    PrefetchHooks Function()> {
+class $$ItemsTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ItemsTableTable,
+          ItemRow,
+          $$ItemsTableTableFilterComposer,
+          $$ItemsTableTableOrderingComposer,
+          $$ItemsTableTableAnnotationComposer,
+          $$ItemsTableTableCreateCompanionBuilder,
+          $$ItemsTableTableUpdateCompanionBuilder,
+          (ItemRow, BaseReferences<_$AppDatabase, $ItemsTableTable, ItemRow>),
+          ItemRow,
+          PrefetchHooks Function()
+        > {
   $$ItemsTableTableTableManager(_$AppDatabase db, $ItemsTableTable table)
-      : super(TableManagerState(
+    : super(
+        TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
@@ -1814,81 +2169,89 @@ class $$ItemsTableTableTableManager extends RootTableManager<
               $$ItemsTableTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$ItemsTableTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<String> id = const Value.absent(),
-            Value<String> recipeId = const Value.absent(),
-            Value<String> primaryOreId = const Value.absent(),
-            Value<String?> impurityOreId = const Value.absent(),
-            Value<double> impurityShare = const Value.absent(),
-            Value<int> qualityRoll = const Value.absent(),
-            Value<int> colorArgb = const Value.absent(),
-            Value<int> forgingSkill = const Value.absent(),
-            Value<int> createdAtMillis = const Value.absent(),
-            Value<String?> equippedSlot = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) =>
-              ItemsTableCompanion(
-            id: id,
-            recipeId: recipeId,
-            primaryOreId: primaryOreId,
-            impurityOreId: impurityOreId,
-            impurityShare: impurityShare,
-            qualityRoll: qualityRoll,
-            colorArgb: colorArgb,
-            forgingSkill: forgingSkill,
-            createdAtMillis: createdAtMillis,
-            equippedSlot: equippedSlot,
-            rowid: rowid,
-          ),
-          createCompanionCallback: ({
-            required String id,
-            required String recipeId,
-            required String primaryOreId,
-            Value<String?> impurityOreId = const Value.absent(),
-            required double impurityShare,
-            required int qualityRoll,
-            required int colorArgb,
-            required int forgingSkill,
-            required int createdAtMillis,
-            Value<String?> equippedSlot = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) =>
-              ItemsTableCompanion.insert(
-            id: id,
-            recipeId: recipeId,
-            primaryOreId: primaryOreId,
-            impurityOreId: impurityOreId,
-            impurityShare: impurityShare,
-            qualityRoll: qualityRoll,
-            colorArgb: colorArgb,
-            forgingSkill: forgingSkill,
-            createdAtMillis: createdAtMillis,
-            equippedSlot: equippedSlot,
-            rowid: rowid,
-          ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> recipeId = const Value.absent(),
+                Value<String> primaryOreId = const Value.absent(),
+                Value<String?> impurityOreId = const Value.absent(),
+                Value<double> impurityShare = const Value.absent(),
+                Value<int> qualityRoll = const Value.absent(),
+                Value<int> colorArgb = const Value.absent(),
+                Value<int> forgingSkill = const Value.absent(),
+                Value<int> createdAtMillis = const Value.absent(),
+                Value<String?> equippedSlot = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ItemsTableCompanion(
+                id: id,
+                recipeId: recipeId,
+                primaryOreId: primaryOreId,
+                impurityOreId: impurityOreId,
+                impurityShare: impurityShare,
+                qualityRoll: qualityRoll,
+                colorArgb: colorArgb,
+                forgingSkill: forgingSkill,
+                createdAtMillis: createdAtMillis,
+                equippedSlot: equippedSlot,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String recipeId,
+                required String primaryOreId,
+                Value<String?> impurityOreId = const Value.absent(),
+                required double impurityShare,
+                required int qualityRoll,
+                required int colorArgb,
+                required int forgingSkill,
+                required int createdAtMillis,
+                Value<String?> equippedSlot = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ItemsTableCompanion.insert(
+                id: id,
+                recipeId: recipeId,
+                primaryOreId: primaryOreId,
+                impurityOreId: impurityOreId,
+                impurityShare: impurityShare,
+                qualityRoll: qualityRoll,
+                colorArgb: colorArgb,
+                forgingSkill: forgingSkill,
+                createdAtMillis: createdAtMillis,
+                equippedSlot: equippedSlot,
+                rowid: rowid,
+              ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (
-                    e.readTable<$ItemsTableTable, ItemRow>(table),
-                    BaseReferences<_$AppDatabase, $ItemsTableTable, ItemRow>(
-                        db, table, e)
-                  ))
+              .map(
+                (e) => (
+                  e.readTable<$ItemsTableTable, ItemRow>(table),
+                  BaseReferences<_$AppDatabase, $ItemsTableTable, ItemRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
-        ));
+        ),
+      );
 }
 
-typedef $$ItemsTableTableProcessedTableManager = ProcessedTableManager<
-    _$AppDatabase,
-    $ItemsTableTable,
-    ItemRow,
-    $$ItemsTableTableFilterComposer,
-    $$ItemsTableTableOrderingComposer,
-    $$ItemsTableTableAnnotationComposer,
-    $$ItemsTableTableCreateCompanionBuilder,
-    $$ItemsTableTableUpdateCompanionBuilder,
-    (ItemRow, BaseReferences<_$AppDatabase, $ItemsTableTable, ItemRow>),
-    ItemRow,
-    PrefetchHooks Function()>;
+typedef $$ItemsTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ItemsTableTable,
+      ItemRow,
+      $$ItemsTableTableFilterComposer,
+      $$ItemsTableTableOrderingComposer,
+      $$ItemsTableTableAnnotationComposer,
+      $$ItemsTableTableCreateCompanionBuilder,
+      $$ItemsTableTableUpdateCompanionBuilder,
+      (ItemRow, BaseReferences<_$AppDatabase, $ItemsTableTable, ItemRow>),
+      ItemRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
