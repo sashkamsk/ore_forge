@@ -105,7 +105,9 @@ class _MineView extends StatelessWidget {
                   children: [
                     for (final c in content.caves)
                       ChoiceChip(
-                        label: Text(c.name),
+                        label: Text(state.progress.level >= c.unlockLevel
+                            ? c.name
+                            : '${c.name} · ур. ${c.unlockLevel}'),
                         selected: c.id == state.caveId,
                         onSelected: state.progress.level >= c.unlockLevel
                             ? (_) =>
@@ -283,7 +285,7 @@ class _OreBadge extends StatelessWidget {
           const SizedBox(width: 6),
           Text(label, style: Theme.of(context).textTheme.labelMedium),
         ],
-      ),
-    );
+      );
+    }
   }
 }

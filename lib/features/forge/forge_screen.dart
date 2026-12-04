@@ -39,6 +39,14 @@ class ForgeScreen extends StatelessWidget {
 class _ForgeView extends StatelessWidget {
   const _ForgeView();
 
+  static const _groups = [
+    ('weapon', 'Оружие'),
+    ('head', 'Голова'),
+    ('torso', 'Корпус'),
+    ('arms', 'Руки'),
+    ('legs', 'Ноги'),
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -59,23 +67,35 @@ class _ForgeView extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.all(12),
             children: [
-              const Text('Рецепт'),
+              const Text('Рецепт', style: TextStyle(fontWeight: FontWeight.w800)),
+              const SizedBox(height: 8),
+              for (final group in _groups) ...[
+                Text(group.$2,
+                    style: Theme.of(context).textTheme.titleSmall),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final r in content.recipes
+                        .where((e) => e.slot == group.$1))
+                      ChoiceChip(
+                        label: Text(r.name),
+                        selected: r.id == state.recipeId,
+                        onSelected: (_) => context
+                            .read<ForgeBloc>()
+                            .add(RecipeSelected(r.id)),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+              ],
+              const Text('Основная руда',
+                  style: TextStyle(fontWeight: FontWeight.w800)),
+              const SizedBox(height: 6),
               Wrap(
                 spacing: 8,
-                children: [
-                  for (final r in content.recipes)
-                    ChoiceChip(
-                      label: Text(r.name),
-                      selected: r.id == state.recipeId,
-                      onSelected: (_) =>
-                          context.read<ForgeBloc>().add(RecipeSelected(r.id)),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              const Text('Основная руда'),
-              Wrap(
-                spacing: 8,
+                runSpacing: 8,
                 children: [
                   for (final o in content.ores)
                     ChoiceChip(
@@ -87,9 +107,11 @@ class _ForgeView extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 12),
-              const Text('Примесь'),
+              const Text('Примесь', style: TextStyle(fontWeight: FontWeight.w800)),
+              const SizedBox(height: 6),
               Wrap(
                 spacing: 8,
+                runSpacing: 8,
                 children: [
                   ChoiceChip(
                     label: const Text('нет'),

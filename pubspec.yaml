@@ -1,7 +1,7 @@
 name: ore_forge
 description: «Кузнец и Воин» — офлайн-RPG о добыче руды, ковке снаряжения и зональных поединках.
 publish_to: "none"
-version: 1.1.0+2
+version: 1.2.0+3
 
 environment:
   sdk: ^3.6.0
