@@ -82,7 +82,10 @@ class _MineView extends StatelessWidget {
           final bloc = context.read<MiningBloc>();
           final content = bloc.content;
           final cfg = content.config;
-          final cave = content.caves.firstWhere((c) => c.id == state.caveId);
+          final cave = content.caves.firstWhere(
+            (c) => c.id == state.caveId,
+            orElse: () => content.caves.first,
+          );
           final canMine = state.progress.canAfford(cave.staminaCost);
           final chances = bloc.chancesFor(cave.id, state.progress.miningSkill);
 
@@ -285,7 +288,7 @@ class _OreBadge extends StatelessWidget {
           const SizedBox(width: 6),
           Text(label, style: Theme.of(context).textTheme.labelMedium),
         ],
-      );
-    }
+      ),
+    );
   }
 }
