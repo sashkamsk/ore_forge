@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ore_forge/domain/models/battle.dart';
+import 'package:ore_forge/domain/models/duel.dart';
 import 'package:ore_forge/domain/services/bot_profile.dart';
 import 'package:ore_forge/domain/services/duel_server.dart';
 
@@ -45,8 +46,6 @@ void main() {
   });
 
   test('одинаковый seed даёт одинаковый исход хода', () {
-    final a = create(DuelServer(), 15);
-    final b = create(DuelServer(), 15);
     final sa = DuelServer();
     final sb = DuelServer();
     final da = create(sa, 15);
@@ -56,6 +55,6 @@ void main() {
     final rb = sb.submitTurn(db.id, action, 1000);
     expect(ra.playerHp, rb.playerHp);
     expect(ra.oppHp, rb.oppHp);
-    expect(a.oppAttack, b.oppAttack);
+    expect(ra.oppAttack, rb.oppAttack);
   });
 }
