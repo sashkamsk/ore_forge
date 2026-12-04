@@ -22,5 +22,9 @@
   {"id":"dagger","name":"Кинжал","slot":"weapon","kind":"dagger","oreQty":2,"baseSuccess":0.95,"xpOnSuccess":7,"xpOnFail":2,"attack":8,"defense":0},
   {"id":"hammer","name":"Молот","slot":"weapon","kind":"hammer","oreQty":4,"baseSuccess":0.87,"xpOnSuccess":13,"xpOnFail":4,"attack":16,"defense":0},
   {"id":"staff","name":"Посох","slot":"weapon","kind":"staff","oreQty":2,"baseSuccess":0.94,"xpOnSuccess":8,"xpOnFail":2,"attack":6,"defense":0},
-  {"id":"ring","name":"Кольцо","slot":"arms","kind":"ring","oreQty":1,"baseSuccess":0.96,"xpOnSuccess":6,"xpOnFail":2,"attack":1,"defense":2}
+  {"id":"ring","name":"Кольцо","slot":"arms","kind":"ring","oreQty":1,"baseSuccess":0.96,"xpOnSuccess":6,"xpOnFail":2,"attack":1,"defense":2},
+  {"id":"flamberge","name":"Фламберг","slot":"weapon","kind":"sword","oreQty":4,"baseSuccess":0.85,"xpOnSuccess":14,"xpOnFail":4,"attack":18,"defense":0},
+  {"id":"barbut","name":"Барбют","slot":"head","kind":"helmet","oreQty":4,"baseSuccess":0.85,"xpOnSuccess":14,"xpOnFail":4,"attack":0,"defense":13},
+  {"id":"cuirass","name":"Кираса","slot":"torso","kind":"body","oreQty":5,"baseSuccess":0.82,"xpOnSuccess":17,"xpOnFail":5,"attack":0,"defense":18},
+  {"id":"targe","name":"Тарч","slot":"arms","kind":"shield","oreQty":3,"baseSuccess":0.89,"xpOnSuccess":11,"xpOnFail":3,"attack":2,"defense":9}
 ]

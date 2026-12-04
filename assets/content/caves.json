@@ -10,5 +10,7 @@
   {"id":"cave_06","name":"Кристальный грот","unlockLevel":18,"staminaCost":9,"skillXp":10,
    "drops":[{"ore":"silver","weight":40},{"ore":"cobalt","weight":35},{"ore":"etherium","weight":20},{"ore":"valorite","weight":5}]},
   {"id":"cave_04","name":"Жерло валорита","unlockLevel":25,"staminaCost":10,"skillXp":14,
-   "drops":[{"ore":"silver","weight":25},{"ore":"cobalt","weight":40},{"ore":"etherium","weight":28},{"ore":"valorite","weight":7}]}
+   "drops":[{"ore":"silver","weight":25},{"ore":"cobalt","weight":40},{"ore":"etherium","weight":28},{"ore":"valorite","weight":7}]},
+  {"id":"cave_07","name":"Мифриловая бездна","unlockLevel":32,"staminaCost":12,"skillXp":18,
+   "drops":[{"ore":"cobalt","weight":20},{"ore":"etherium","weight":35},{"ore":"valorite","weight":30},{"ore":"mithril","weight":15}]}
 ]

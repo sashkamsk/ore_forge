@@ -4,5 +4,6 @@
   {"id":"silver","name":"Серебро","tier":3,"color":"#DCE3EC","glow":0.15,"hardness":6,"minSkill":15,"weightBase":32},
   {"id":"cobalt","name":"Кобальт","tier":4,"color":"#3D7BD6","glow":0.30,"hardness":8,"minSkill":30,"weightBase":16},
   {"id":"etherium","name":"Этерий","tier":5,"color":"#A855F7","glow":0.55,"hardness":11,"minSkill":50,"weightBase":7},
-  {"id":"valorite","name":"Валорит","tier":6,"color":"#E23B2E","glow":0.90,"hardness":15,"minSkill":75,"weightBase":2}
+  {"id":"valorite","name":"Валорит","tier":6,"color":"#E23B2E","glow":0.90,"hardness":15,"minSkill":75,"weightBase":2},
+  {"id":"mithril","name":"Мифрил","tier":7,"color":"#6FE3C1","glow":1.0,"hardness":18,"minSkill":100,"weightBase":1}
 ]
