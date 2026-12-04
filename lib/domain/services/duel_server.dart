@@ -3,6 +3,7 @@ import 'dart:math';
 import '../models/battle.dart';
 import '../models/duel.dart';
 import 'battle_engine.dart';
+import 'bot_profile.dart';
 
 class DuelServer {
   DuelServer({this.turnSeconds = 20});
@@ -19,9 +20,11 @@ class DuelServer {
     required int seed,
     required int nowMillis,
     int level = 1,
+    double difficulty = 1.0,
   }) {
     final id = 'duel-${++_seq}';
     final maxHp = 50 + level * 10;
+    final opp = BotProfile.forLevel(level, difficulty: difficulty);
     final state = DuelState(
       id: id,
       turn: 0,
@@ -32,9 +35,9 @@ class DuelServer {
       log: const [],
       status: DuelStatus.active,
       playerAttack: playerAttack,
-      oppAttack: 5 + level,
+      oppAttack: opp.attack,
       playerDefense: Map.unmodifiable(playerDefense),
-      oppDefense: const {'head': 2, 'torso': 4, 'arms': 2, 'legs': 2},
+      oppDefense: Map.unmodifiable(opp.defenseByZone),
     );
     _duels[id] = _DuelRecord(
       state: state,
